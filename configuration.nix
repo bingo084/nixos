@@ -1,0 +1,85 @@
+{ pkgs, ... }:
+
+{
+  imports = [ ./hardware-configuration.nix ];
+
+  # Boot
+  boot.loader.systemd-boot = {
+    enable = true;
+    configurationLimit = 10;
+  };
+
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  # Filesystems
+  fileSystems =
+    let
+      btrfsOptions = [ "compress=zstd:3" "noatime" ];
+    in
+    {
+      "/".options = btrfsOptions;
+      "/home".options = btrfsOptions;
+      "/nix".options = btrfsOptions;
+    };
+
+  services.btrfs.autoScrub.enable = true;
+  zramSwap.enable = true;
+
+  # Networking
+  networking.hostName = "nixos-vm";
+  networking.networkmanager.enable = true;
+
+  # Localization
+  time.timeZone = "Asia/Shanghai";
+
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+    extraLocales = [ "zh_CN.UTF-8/UTF-8" ];
+  };
+
+  # User
+  users.users.bingo = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" "networkmanager" ];
+    shell = pkgs.fish;
+
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ4SDLnUG3kKQmIPzS7s2ufK0+m5w6t1pGftQljrOmvO"
+    ];
+  };
+
+  # SSH
+  services.openssh = {
+    enable = true;
+    settings = {
+      PermitRootLogin = "no";
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
+  };
+
+  # Programs
+  programs.fish.enable = true;
+
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+  };
+
+  environment.systemPackages = with pkgs; [
+    git
+    tree
+  ];
+
+  # Nix
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    substituters = [
+      "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store?priority=10"
+      "https://mirror.sjtu.edu.cn/nix-channels/store?priority=20"
+    ];
+  };
+
+  system.stateVersion = "26.11";
+}
+
