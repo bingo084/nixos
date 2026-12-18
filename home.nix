@@ -57,6 +57,25 @@
       icons = "auto";
     };
 
+    yazi = {
+      enable = true;
+      shellWrapperName = "fm";
+      settings = {
+        mgr = {
+          ratio = [
+            1
+            2
+            3
+          ];
+          sort_by = "natural";
+        };
+        preview = {
+          max_width = 1200;
+          max_height = 1800;
+        };
+      };
+    };
+
     zoxide = {
       enable = true;
       options = [ "--cmd cd" ];
