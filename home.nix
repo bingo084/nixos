@@ -8,6 +8,11 @@
     icons = "auto";
   };
 
+  programs.zoxide = {
+    enable = true;
+    options = [ "--cmd cd" ];
+  };
+
   programs.bat = {
     enable = true;
     config = {
