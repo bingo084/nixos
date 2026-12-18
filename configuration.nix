@@ -68,8 +68,13 @@
 
   environment.systemPackages = with pkgs; [
     git
-    tree
   ];
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users.bingo = import ./home.nix;
+  };
 
   # Nix
   nix.channel.enable = false;
