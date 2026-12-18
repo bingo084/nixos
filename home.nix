@@ -5,6 +5,7 @@
     ./modules/home/fish.nix
     ./modules/home/git.nix
     ./modules/home/starship.nix
+    ./modules/home/yazi.nix
   ];
 
   home.stateVersion = "26.11";
@@ -55,25 +56,6 @@
     eza = {
       enable = true;
       icons = "auto";
-    };
-
-    yazi = {
-      enable = true;
-      shellWrapperName = "fm";
-      settings = {
-        mgr = {
-          ratio = [
-            1
-            2
-            3
-          ];
-          sort_by = "natural";
-        };
-        preview = {
-          max_width = 1200;
-          max_height = 1800;
-        };
-      };
     };
 
     zoxide = {
