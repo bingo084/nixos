@@ -72,6 +72,8 @@
   ];
 
   # Nix
+  nix.channel.enable = false;
+
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     substituters = [
