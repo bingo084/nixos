@@ -10,6 +10,8 @@
 
   home.stateVersion = "26.11";
 
+  home.packages = [ pkgs.dust ];
+
   home.sessionVariables.MANPAGER = "bat -plman";
 
   xdg.configFile."btop/themes/catppuccin_mocha.theme".source =
