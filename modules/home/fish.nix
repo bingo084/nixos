@@ -6,6 +6,8 @@
 
     shellAbbrs = {
       v = "nvim";
+      cat = "bat";
+
       sc = "systemctl cat";
       suc = "systemctl --user cat";
       jf = "journalctl -f";

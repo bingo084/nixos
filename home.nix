@@ -1,11 +1,20 @@
-{ pkgs, ... }:
-
 {
   imports = [ ./modules/home/fish.nix ];
 
   home.stateVersion = "26.11";
 
-  home.packages = with pkgs; [
-    tree
-  ];
+  programs.eza = {
+    enable = true;
+    icons = "auto";
+  };
+
+  programs.bat = {
+    enable = true;
+    config = {
+      theme = "Catppuccin Frappe";
+      style = "numbers,changes";
+    };
+  };
+
+  home.sessionVariables.MANPAGER = "bat -plman";
 }
