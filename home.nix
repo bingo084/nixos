@@ -1,5 +1,8 @@
 {
-  imports = [ ./modules/home/fish.nix ];
+  imports = [
+    ./modules/home/fish.nix
+    ./modules/home/starship.nix
+  ];
 
   home.stateVersion = "26.11";
 
