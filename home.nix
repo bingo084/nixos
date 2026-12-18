@@ -3,23 +3,25 @@
 
   home.stateVersion = "26.11";
 
-  programs.eza = {
-    enable = true;
-    icons = "auto";
-  };
+  home.sessionVariables.MANPAGER = "bat -plman";
 
-  programs.zoxide = {
-    enable = true;
-    options = [ "--cmd cd" ];
-  };
+  programs = {
+    bat = {
+      enable = true;
+      config = {
+        theme = "Catppuccin Frappe";
+        style = "numbers,changes";
+      };
+    };
 
-  programs.bat = {
-    enable = true;
-    config = {
-      theme = "Catppuccin Frappe";
-      style = "numbers,changes";
+    eza = {
+      enable = true;
+      icons = "auto";
+    };
+
+    zoxide = {
+      enable = true;
+      options = [ "--cmd cd" ];
     };
   };
-
-  home.sessionVariables.MANPAGER = "bat -plman";
 }
