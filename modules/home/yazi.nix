@@ -24,29 +24,43 @@
     };
 
     initLua = /* lua */ ''
+      ---@diagnostic disable-next-line: unresolved-require
       require("session"):setup({ sync_yanked = true })
     '';
 
-    keymap.mgr.prepend_keymap = [
+    keymap =
+      let
+        bind = on: run: desc: { inherit on run desc; };
+      in
       {
-        on = [
-          "c"
-          "m"
+        mgr.prepend_keymap = [
+          (bind [ "c" "m" ] "plugin chmod" "Chmod on selected files")
+          (bind "C" "plugin ouch" "Compress with ouch")
+          (bind "R" "rename" "Rename a file or directory")
         ];
-        run = "plugin chmod";
-        desc = "Chmod on selected files";
-      }
-      {
-        on = "C";
-        run = "plugin ouch";
-        desc = "Compress with ouch";
-      }
-      {
-        on = "R";
-        run = "rename";
-        desc = "Rename a file or directory";
-      }
-    ];
+
+        tasks.prepend_keymap = [
+          (bind "q" "close" "Close task manager")
+          (bind [ "d" "d" ] "cancel" "Cancel the task")
+        ];
+
+        spot.prepend_keymap = [
+          (bind "q" "close" "Close spot")
+        ];
+
+        cmp.prepend_keymap = [
+          (bind "<C-e>" "close" "Cancel completion")
+          (bind "<C-y>" "close --submit" "Submit the completion")
+        ];
+
+        help.prepend_keymap = [
+          (bind "u" "arrow -5" "Move up 5 lines")
+          (bind "d" "arrow 5" "Move down 5 lines")
+          (bind "<C-u>" "arrow -5" "Move up 5 lines")
+          (bind "<C-d>" "arrow 5" "Move down 5 lines")
+          (bind "q" "close" "Close help")
+        ];
+      };
 
     settings = {
       plugin.prepend_fetchers = [
