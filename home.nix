@@ -9,6 +9,20 @@
   home.sessionVariables.MANPAGER = "bat -plman";
 
   programs = {
+    atuin = {
+      enable = true;
+      settings = {
+        inline_height = 25;
+        show_help = false;
+        show_tabs = false;
+        enter_accept = true;
+        keymap.emacs = {
+          "alt-u" = "scroll-half-page-up";
+          "alt-d" = "scroll-half-page-down";
+        };
+      };
+    };
+
     bat = {
       enable = true;
       config = {
