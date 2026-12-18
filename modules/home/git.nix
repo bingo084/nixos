@@ -36,4 +36,19 @@ in
       file-renamed-label = "";
     };
   };
+
+  programs.lazygit = {
+    enable = true;
+    # Keep the Fish wrapper that sets the terminal title.
+    enableFishIntegration = false;
+    settings = {
+      gui = {
+        expandFocusedSidePanel = true;
+        nerdFontsVersion = "3";
+        filterMode = "fuzzy";
+      };
+      git.diffRenderers = [ { command = "delta --paging=never"; } ];
+      notARepository = "skip";
+    };
+  };
 }
