@@ -1,6 +1,7 @@
 { pkgs, ... }: {
   imports = [
     ./modules/home/fish.nix
+    ./modules/home/git-clone.nix
     ./modules/home/git.nix
     ./modules/home/starship.nix
     ./modules/home/yazi.nix
@@ -11,6 +12,8 @@
   home.packages = [ pkgs.dust ];
 
   home.sessionVariables.MANPAGER = "bat -plman";
+
+  home.gitClone.".config/nvim" = "https://github.com/bingo084/nvim-config.git";
 
   xdg.configFile."btop/themes/catppuccin_mocha.theme".source = let
     catppuccin = pkgs.catppuccin.override {
@@ -59,6 +62,7 @@
     neovim = {
       enable = true;
       defaultEditor = true;
+      sideloadInitLua = true;
       extraPackages = with pkgs; [
         alejandra
         nixd
