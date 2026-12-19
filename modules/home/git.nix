@@ -3,6 +3,7 @@
 in {
   programs.git = {
     enable = true;
+    ignores = [ "nvim.log" ];
     includes = [ { path = "${catppuccin}/delta/catppuccin.gitconfig"; } ];
     settings = {
       user = {
