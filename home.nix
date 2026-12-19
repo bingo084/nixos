@@ -65,7 +65,9 @@
       sideloadInitLua = true;
       extraPackages = with pkgs; [
         alejandra
+        gcc
         nixd
+        tree-sitter
       ];
     };
 
