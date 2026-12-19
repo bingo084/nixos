@@ -60,6 +60,15 @@
       icons = "auto";
     };
 
+    neovim = {
+      enable = true;
+      defaultEditor = true;
+      extraPackages = with pkgs; [
+        alejandra
+        nixd
+      ];
+    };
+
     zoxide = {
       enable = true;
       options = [ "--cmd cd" ];
