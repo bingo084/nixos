@@ -1,9 +1,6 @@
-{ pkgs, ... }:
-
-let
+{ pkgs, ... }: let
   catppuccin = pkgs.catppuccin.override { themeList = [ "delta" ]; };
-in
-{
+in {
   programs.git = {
     enable = true;
     includes = [ { path = "${catppuccin}/delta/catppuccin.gitconfig"; } ];

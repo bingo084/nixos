@@ -8,7 +8,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = { nixpkgs, home-manager, ... }: {
+  outputs = {
+    nixpkgs,
+    home-manager,
+    ...
+  }: {
     nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
       modules = [
         ./configuration.nix

@@ -1,6 +1,4 @@
-{ pkgs, ... }:
-
-{
+{ pkgs, ... }: {
   imports = [ ./hardware-configuration.nix ];
 
   # Boot
@@ -12,15 +10,13 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Filesystems
-  fileSystems =
-    let
-      btrfsOptions = [ "compress=zstd:3" "noatime" ];
-    in
-    {
-      "/".options = btrfsOptions;
-      "/home".options = btrfsOptions;
-      "/nix".options = btrfsOptions;
-    };
+  fileSystems = let
+    btrfsOptions = [ "compress=zstd:3" "noatime" ];
+  in {
+    "/".options = btrfsOptions;
+    "/home".options = btrfsOptions;
+    "/nix".options = btrfsOptions;
+  };
 
   services.btrfs.autoScrub.enable = true;
   zramSwap.enable = true;
@@ -89,4 +85,3 @@
 
   system.stateVersion = "26.11";
 }
-

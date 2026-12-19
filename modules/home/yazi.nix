@@ -1,6 +1,4 @@
-{ pkgs, ... }:
-
-{
+{ pkgs, ... }: {
   programs.yazi = {
     enable = true;
     shellWrapperName = "fm";
@@ -28,39 +26,37 @@
       require("session"):setup({ sync_yanked = true })
     '';
 
-    keymap =
-      let
-        bind = on: run: desc: { inherit on run desc; };
-      in
-      {
-        mgr.prepend_keymap = [
-          (bind [ "c" "m" ] "plugin chmod" "Chmod on selected files")
-          (bind "C" "plugin ouch" "Compress with ouch")
-          (bind "R" "rename" "Rename a file or directory")
-        ];
+    keymap = let
+      bind = on: run: desc: { inherit on run desc; };
+    in {
+      mgr.prepend_keymap = [
+        (bind [ "c" "m" ] "plugin chmod" "Chmod on selected files")
+        (bind "C" "plugin ouch" "Compress with ouch")
+        (bind "R" "rename" "Rename a file or directory")
+      ];
 
-        tasks.prepend_keymap = [
-          (bind "q" "close" "Close task manager")
-          (bind [ "d" "d" ] "cancel" "Cancel the task")
-        ];
+      tasks.prepend_keymap = [
+        (bind "q" "close" "Close task manager")
+        (bind [ "d" "d" ] "cancel" "Cancel the task")
+      ];
 
-        spot.prepend_keymap = [
-          (bind "q" "close" "Close spot")
-        ];
+      spot.prepend_keymap = [
+        (bind "q" "close" "Close spot")
+      ];
 
-        cmp.prepend_keymap = [
-          (bind "<C-e>" "close" "Cancel completion")
-          (bind "<C-y>" "close --submit" "Submit the completion")
-        ];
+      cmp.prepend_keymap = [
+        (bind "<C-e>" "close" "Cancel completion")
+        (bind "<C-y>" "close --submit" "Submit the completion")
+      ];
 
-        help.prepend_keymap = [
-          (bind "u" "arrow -5" "Move up 5 lines")
-          (bind "d" "arrow 5" "Move down 5 lines")
-          (bind "<C-u>" "arrow -5" "Move up 5 lines")
-          (bind "<C-d>" "arrow 5" "Move down 5 lines")
-          (bind "q" "close" "Close help")
-        ];
-      };
+      help.prepend_keymap = [
+        (bind "u" "arrow -5" "Move up 5 lines")
+        (bind "d" "arrow 5" "Move down 5 lines")
+        (bind "<C-u>" "arrow -5" "Move up 5 lines")
+        (bind "<C-d>" "arrow 5" "Move down 5 lines")
+        (bind "q" "close" "Close help")
+      ];
+    };
 
     settings = {
       plugin.prepend_fetchers = [
@@ -76,11 +72,7 @@
         }
       ];
       mgr = {
-        ratio = [
-          1
-          2
-          3
-        ];
+        ratio = [ 1 2 3 ];
         sort_by = "natural";
       };
       preview = {

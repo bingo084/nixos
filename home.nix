@@ -1,6 +1,4 @@
-{ pkgs, ... }:
-
-{
+{ pkgs, ... }: {
   imports = [
     ./modules/home/fish.nix
     ./modules/home/git.nix
@@ -14,14 +12,12 @@
 
   home.sessionVariables.MANPAGER = "bat -plman";
 
-  xdg.configFile."btop/themes/catppuccin_mocha.theme".source =
-    let
-      catppuccin = pkgs.catppuccin.override {
-        themeList = [ "btop" ];
-        variant = "mocha";
-      };
-    in
-    "${catppuccin}/btop/catppuccin_mocha.theme";
+  xdg.configFile."btop/themes/catppuccin_mocha.theme".source = let
+    catppuccin = pkgs.catppuccin.override {
+      themeList = [ "btop" ];
+      variant = "mocha";
+    };
+  in "${catppuccin}/btop/catppuccin_mocha.theme";
 
   programs = {
     atuin = {
