@@ -22,6 +22,15 @@
     };
   in "${catppuccin}/btop/catppuccin_mocha.theme";
 
+  xdg.configFile."niri/config.kdl".text = ''
+    binds {
+        Mod+Shift+Slash { show-hotkey-overlay; }
+        Mod+Return { spawn "kitty"; }
+        Mod+W repeat=false { close-window; }
+        Mod+Ctrl+Shift+Q { quit; }
+    }
+  '';
+
   programs = {
     atuin = {
       enable = true;
@@ -58,6 +67,8 @@
       enable = true;
       icons = "auto";
     };
+
+    kitty.enable = true;
 
     neovim = {
       enable = true;

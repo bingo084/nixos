@@ -54,6 +54,14 @@
     };
   };
 
+  # Desktop
+  programs.niri.enable = true;
+
+  services.greetd = {
+    enable = true;
+    settings.default_session.command = "${pkgs.greetd}/bin/agreety --cmd niri-session";
+  };
+
   # Programs
   programs.fish.enable = true;
 
