@@ -68,6 +68,7 @@
         gcc
         nixd
         tree-sitter
+        wakatime-cli
       ];
     };
 
