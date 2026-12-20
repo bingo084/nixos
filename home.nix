@@ -3,6 +3,7 @@
     ./modules/home/fish.nix
     ./modules/home/git-clone.nix
     ./modules/home/git.nix
+    ./modules/home/niri
     ./modules/home/starship.nix
     ./modules/home/yazi.nix
   ];
@@ -21,23 +22,6 @@
       variant = "mocha";
     };
   in "${catppuccin}/btop/catppuccin_mocha.theme";
-
-  wayland.windowManager.niri = {
-    enable = true;
-    # NixOS already provides the session units and desktop portal.
-    systemd.enable = false;
-    portalPackage = null;
-
-    settings.binds = {
-      "Mod+Shift+Slash".show-hotkey-overlay = {};
-      "Mod+Return".spawn = [ "kitty" ];
-      "Mod+W" = {
-        _props.repeat = false;
-        close-window = {};
-      };
-      "Mod+Ctrl+Shift+Q".quit = {};
-    };
-  };
 
   programs = {
     atuin = {
