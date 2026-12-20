@@ -22,14 +22,22 @@
     };
   in "${catppuccin}/btop/catppuccin_mocha.theme";
 
-  xdg.configFile."niri/config.kdl".text = ''
-    binds {
-        Mod+Shift+Slash { show-hotkey-overlay; }
-        Mod+Return { spawn "kitty"; }
-        Mod+W repeat=false { close-window; }
-        Mod+Ctrl+Shift+Q { quit; }
-    }
-  '';
+  wayland.windowManager.niri = {
+    enable = true;
+    # NixOS already provides the session units and desktop portal.
+    systemd.enable = false;
+    portalPackage = null;
+
+    settings.binds = {
+      "Mod+Shift+Slash".show-hotkey-overlay = {};
+      "Mod+Return".spawn = [ "kitty" ];
+      "Mod+W" = {
+        _props.repeat = false;
+        close-window = {};
+      };
+      "Mod+Ctrl+Shift+Q".quit = {};
+    };
+  };
 
   programs = {
     atuin = {
