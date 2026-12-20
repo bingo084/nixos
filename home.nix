@@ -64,12 +64,16 @@
       defaultEditor = true;
       sideloadInitLua = true;
       extraPackages = with pkgs; [
-        alejandra
+        # Search
         fd
-        gcc
-        nixd
         ripgrep
+        # Tree-sitter
+        gcc
         tree-sitter
+        # Nix
+        alejandra
+        nixd
+        # WakaTime
         wakatime-cli
       ];
     };
