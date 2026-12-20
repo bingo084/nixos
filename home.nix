@@ -65,8 +65,10 @@
       sideloadInitLua = true;
       extraPackages = with pkgs; [
         alejandra
+        fd
         gcc
         nixd
+        ripgrep
         tree-sitter
         wakatime-cli
       ];
