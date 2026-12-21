@@ -3,6 +3,7 @@
     ./modules/home/fish.nix
     ./modules/home/git-clone.nix
     ./modules/home/git.nix
+    ./modules/home/kitty
     ./modules/home/niri
     ./modules/home/starship.nix
     ./modules/home/yazi.nix
@@ -59,8 +60,6 @@
       enable = true;
       icons = "auto";
     };
-
-    kitty.enable = true;
 
     neovim = {
       enable = true;
