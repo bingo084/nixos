@@ -55,6 +55,19 @@
   };
 
   # Desktop
+  fonts = {
+    packages = [
+      pkgs.maple-mono.NL-NF-CN
+      pkgs.sarasa-gothic
+    ];
+
+    fontconfig.defaultFonts = {
+      monospace = [ "Maple Mono NL NF CN" "Noto Sans Mono CJK SC" ];
+      sansSerif = [ "Sarasa UI SC" "Noto Sans CJK SC" ];
+      serif = [ "Noto Serif CJK SC" ];
+    };
+  };
+
   programs.niri.enable = true;
 
   services.greetd = {
