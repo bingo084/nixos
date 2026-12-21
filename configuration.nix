@@ -94,6 +94,7 @@
   };
 
   # Nix
+  nixpkgs.config.allowUnfreePackages = [ "apple_cursor" ];
   nix.channel.enable = false;
 
   nix.settings = {

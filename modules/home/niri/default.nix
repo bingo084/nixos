@@ -1,4 +1,4 @@
-let
+{ pkgs, ... }: let
   optionalInclude = path: {
     include._args = [ path ];
     include._props.optional = true;
@@ -13,6 +13,8 @@ let
   };
 in {
   imports = [ ./bindings.nix ];
+
+  home.packages = [ pkgs.apple-cursor ];
 
   wayland.windowManager.niri = {
     enable = true;
@@ -43,6 +45,11 @@ in {
           scroll-factor = 1.2;
         })
       ];
+
+      cursor = {
+        xcursor-size = 28;
+        xcursor-theme = "macOS";
+      };
 
       debug.honor-xdg-activation-with-invalid-serial = {};
       hotkey-overlay.skip-at-startup = {};
