@@ -1,5 +1,6 @@
 { pkgs, ... }: {
   imports = [
+    ./modules/home/fcitx5.nix
     ./modules/home/fish.nix
     ./modules/home/git-clone.nix
     ./modules/home/git.nix
