@@ -1,0 +1,38 @@
+patch:
+  ascii_composer/switch_key/Shift_L: commit_text
+
+  # 将 key_binder 从第 6 位移到 recognizer 前，让单引号先经过映射。
+  engine/processors/@5: null
+  engine/processors/@before 2: key_binder
+
+  # 芝士 v0.3.29，按索引从后往前移除 Ctrl+Y、Ctrl+P、Shift+Tab、Tab。
+  key_binder/bindings/@12: null
+  key_binder/bindings/@7: null
+  key_binder/bindings/@1: null
+  key_binder/bindings/@0: null
+  key_binder/bindings/+:
+    - {accept: semicolon, when: composing, send: semicolon}
+    - {accept: semicolon, when: always, send_sequence: '{semicolon}{semicolon}'}
+    - {accept: apostrophe, send_sequence: '{space}{semicolon}', when: has_menu}
+    - {accept: apostrophe, send: semicolon, when: always}
+    - {accept: Alt+apostrophe, send: apostrophe, when: always}
+
+    - {accept: Release+Escape, set_option: ascii_mode, when: always}
+    - {accept: Control+a, send: Home, when: composing}
+    - {accept: Control+e, send: End, when: composing}
+    - {accept: Control+d, send: Delete, when: composing}
+    - {accept: Control+k, send: Shift+Delete, when: composing}
+    - {accept: Control+h, send: BackSpace, when: composing}
+    - {accept: Control+g, send: Escape, when: composing}
+    - {accept: Control+bracketleft, send: Escape, when: composing}
+    - {accept: Control+y, send: Page_Up, when: composing}
+    - {accept: Alt+v, send: Page_Up, when: composing}
+    - {accept: Control+v, send: Page_Down, when: composing}
+    - {accept: Control+Shift+1, select: .next, when: always}
+    - {accept: Control+Shift+2, toggle: ascii_mode, when: always}
+    - {accept: Control+Shift+3, toggle: full_shape, when: always}
+    - {accept: Control+Shift+exclam, select: .next, when: always}
+    - {accept: Control+Shift+at, toggle: ascii_mode, when: always}
+    - {accept: Control+Shift+numbersign, toggle: full_shape, when: always}
+
+  tiger_sentence/option_defaults/emoji_cn: true

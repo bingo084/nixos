@@ -1,0 +1,41 @@
+Keep numeric weights native. Give unweighted and after entries ordinary dictionary ranks so number selection and sentence decoding agree.
+
+--- a/lua/tiger_zaoci.lua
++++ b/lua/tiger_zaoci.lua
+@@ -101,5 +101,5 @@
+         c = c:lower()
+         map[c] = map[c] or {}
+-        map[c][#map[c] + 1] = { word = w, weight = tonumber(wt) or 0 }
++        map[c][#map[c] + 1] = { word = w, after = wt == "after", weight = tonumber(wt) }
+       end
+     end
+@@ -450,5 +450,5 @@
+         local word = list[i].word
+         if type(word) == "string" and word ~= "" then
+-          out[#out + 1] = { word = word, code = code }
++          out[#out + 1] = { word = word, code = code, after = list[i].after, weighted = list[i].weight ~= nil }
+         end
+       end
+--- a/lua/tiger_sentence.lua
++++ b/lua/tiger_sentence.lua
+@@ -592,5 +592,5 @@
+             seen[entries[i].word .. "\0" .. entries[i].code] = true
+         end
+-        local merged = {}
++        local merged, after = {}, {}
+         for i = 1, #user_entries do
+             local word, code = user_entries[i].word, user_entries[i].code
+@@ -598,5 +598,6 @@
+                 code:match("^[a-z]+$") and not seen[word .. "\0" .. code] then
+                 seen[word .. "\0" .. code] = true
+-                merged[#merged + 1] = { word = word, code = code, user = true }
++                local target = user_entries[i].after and after or merged
++                target[#target + 1] = { word = word, code = code, user = user_entries[i].weighted }
+                 if is_single_character(word) then whitelist[word] = true end
+                 user_word_count = user_word_count + 1
+@@ -607,4 +608,5 @@
+                 merged[#merged + 1] = entries[i]
+             end
++            for i = 1, #after do merged[#merged + 1] = after[i] end
+             entries = merged
+         end

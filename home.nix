@@ -6,6 +6,7 @@
     ./modules/home/git.nix
     ./modules/home/kitty
     ./modules/home/niri
+    ./modules/home/rime
     ./modules/home/starship.nix
     ./modules/home/yazi.nix
   ];
