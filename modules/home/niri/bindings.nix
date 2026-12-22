@@ -1,4 +1,6 @@
-{ lib, ... }: let
+{ lib, pkgs, ... }: let
+  playerctl = lib.getExe pkgs.playerctl;
+
   workspaceKeys = lib.mergeAttrsList (map (i: let
     n = toString i;
   in {
@@ -29,11 +31,11 @@ in {
       "XF86AudioMute" = allowLocked { spawn = [ "wpctl" "set-mute" "@DEFAULT_SINK@" "toggle" ]; };
       "XF86AudioMicMute" = allowLocked { spawn = [ "wpctl" "set-mute" "@DEFAULT_SOURCE@" "toggle" ]; };
 
-      "XF86AudioPlay" = allowLocked { spawn = [ "playerctl" "play-pause" ]; };
-      "XF86AudioPause" = allowLocked { spawn = [ "playerctl" "pause" ]; };
-      "XF86AudioStop" = allowLocked { spawn = [ "playerctl" "stop" ]; };
-      "XF86AudioPrev" = allowLocked { spawn = [ "playerctl" "previous" ]; };
-      "XF86AudioNext" = allowLocked { spawn = [ "playerctl" "next" ]; };
+      "XF86AudioPlay" = allowLocked { spawn = [ playerctl "play-pause" ]; };
+      "XF86AudioPause" = allowLocked { spawn = [ playerctl "pause" ]; };
+      "XF86AudioStop" = allowLocked { spawn = [ playerctl "stop" ]; };
+      "XF86AudioPrev" = allowLocked { spawn = [ playerctl "previous" ]; };
+      "XF86AudioNext" = allowLocked { spawn = [ playerctl "next" ]; };
 
       "XF86MonBrightnessUp" = allowLocked { spawn = [ "brightnessctl" "-c" "backlight" "-e4" "-n2" "set" "1%+" ]; };
       "XF86MonBrightnessDown" = allowLocked { spawn = [ "brightnessctl" "-c" "backlight" "-e4" "-n2" "set" "1%-" ]; };
