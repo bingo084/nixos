@@ -13,11 +13,19 @@
 
   home.stateVersion = "26.11";
 
-  home.packages = [ pkgs.dust ];
+  home.packages = [
+    pkgs.dust
+    pkgs.wl-clipboard
+  ];
 
   home.sessionVariables.MANPAGER = "bat -plman";
 
   home.gitClone.".config/nvim" = "https://github.com/bingo084/nvim-config.git";
+
+  services.cliphist = {
+    enable = true;
+    extraOptions = [];
+  };
 
   xdg.configFile."btop/themes/catppuccin_mocha.theme".source = let
     catppuccin = pkgs.catppuccin.override {
