@@ -14,6 +14,7 @@
   home.stateVersion = "26.11";
 
   home.packages = [
+    (pkgs.callPackage ./packages/mark-shot.nix {})
     pkgs.dust
     pkgs.wl-clipboard
   ];
