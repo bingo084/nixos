@@ -35,6 +35,7 @@
       # Shell and scrollback
       notify_on_cmd_finish = "invisible";
       scrollback_pager_history_size = 2;
+      watcher = "${./input_method.py}";
 
       # Remote control
       allow_remote_control = "socket-only";
