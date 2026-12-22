@@ -96,6 +96,12 @@
 
   # Nix
   nixpkgs.config.allowUnfreePackages = [ "apple_cursor" ];
+  nixpkgs.overlays = [
+    (final: _prev: {
+      mark-shot = final.callPackage ./packages/mark-shot.nix {};
+    })
+  ];
+
   nix.channel.enable = false;
 
   nix.settings = {

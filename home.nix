@@ -5,6 +5,7 @@
     ./modules/home/git-clone.nix
     ./modules/home/git.nix
     ./modules/home/kitty
+    ./modules/home/mark-shot
     ./modules/home/niri
     ./modules/home/rime
     ./modules/home/starship.nix
@@ -14,7 +15,6 @@
   home.stateVersion = "26.11";
 
   home.packages = [
-    (pkgs.callPackage ./packages/mark-shot.nix {})
     pkgs.dust
     pkgs.wl-clipboard
   ];

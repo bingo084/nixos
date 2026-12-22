@@ -1,0 +1,10 @@
+[ui]
+language = "chinese"
+theme = "system"
+
+[capture]
+hide_own_windows = false
+middle_click_action = "pin"
+
+[startup]
+selection_loupe = false
