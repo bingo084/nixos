@@ -11,6 +11,7 @@
     ./modules/home/git.nix
     ./modules/home/kitty
     ./modules/home/mark-shot
+    ./modules/home/matugen
     ./modules/home/niri
     ./modules/home/rime
     ./modules/home/starship.nix
