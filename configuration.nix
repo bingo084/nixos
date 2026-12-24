@@ -99,6 +99,7 @@
   nixpkgs.overlays = [
     (final: _prev: {
       mark-shot = final.callPackage ./packages/mark-shot.nix {};
+      qml-niri = final.callPackage ./packages/qml-niri.nix {};
     })
   ];
 
