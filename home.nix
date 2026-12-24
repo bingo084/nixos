@@ -23,6 +23,7 @@
   home.packages = [
     pkgs.brightnessctl
     pkgs.dust
+    pkgs.mactahoe-icon-theme
     pkgs.qml-niri
     pkgs.qt6.qtdeclarative
     pkgs.qt6.qtimageformats
@@ -36,7 +37,14 @@
 
   home.sessionVariables.MANPAGER = "bat -plman";
 
-  qt.enable = true;
+  qt = {
+    enable = true;
+    platformTheme = {
+      name = "qt6ct";
+      package = pkgs.qt6Packages.qt6ct;
+    };
+    qt6ctSettings.Appearance.icon_theme = "MacTahoe-light";
+  };
 
   services.cliphist = {
     enable = true;

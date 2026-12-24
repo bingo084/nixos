@@ -98,6 +98,7 @@
   nixpkgs.config.allowUnfreePackages = [ "apple_cursor" ];
   nixpkgs.overlays = [
     (final: _prev: {
+      mactahoe-icon-theme = final.callPackage ./packages/mactahoe-icon-theme.nix {};
       mark-shot = final.callPackage ./packages/mark-shot.nix {};
       qml-niri = final.callPackage ./packages/qml-niri.nix {};
     })
