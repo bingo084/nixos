@@ -20,6 +20,7 @@
   home.stateVersion = "26.11";
 
   home.packages = [
+    pkgs.brightnessctl
     pkgs.dust
     pkgs.qml-niri
     pkgs.qt6.qtdeclarative
