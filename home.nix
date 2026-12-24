@@ -60,8 +60,6 @@
       wtype
     ]);
   in {
-    # 锁屏认证验证前仅手动启动。
-    Install.WantedBy = lib.mkForce [];
     Unit.PartOf = [ "graphical-session.target" ];
     Service.Environment = [
       "GI_TYPELIB_PATH=${pkgs.gdk-pixbuf}/lib/girepository-1.0"
