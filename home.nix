@@ -1,4 +1,9 @@
-{ pkgs, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
   imports = [
     ./modules/home/fcitx5.nix
     ./modules/home/fish.nix
@@ -16,16 +21,42 @@
 
   home.packages = [
     pkgs.dust
+    pkgs.qml-niri
+    pkgs.qt6.qtdeclarative
+    pkgs.qt6.qtimageformats
     pkgs.wl-clipboard
   ];
 
+  home.gitClone = {
+    ".config/nvim" = "https://github.com/bingo084/nvim-config.git";
+    ".config/quickshell" = "https://github.com/bingo084/quickshell-config.git";
+  };
+
   home.sessionVariables.MANPAGER = "bat -plman";
 
-  home.gitClone.".config/nvim" = "https://github.com/bingo084/nvim-config.git";
+  qt.enable = true;
 
   services.cliphist = {
     enable = true;
     extraOptions = [];
+  };
+
+  systemd.user.services.quickshell = let
+    tools = lib.makeBinPath (with pkgs; [
+      cava
+      pulseaudio
+      qrencode
+      (python3.withPackages (ps: [ ps.pygobject3 ]))
+      wtype
+    ]);
+  in {
+    # 锁屏认证验证前仅手动启动。
+    Install.WantedBy = lib.mkForce [];
+    Unit.PartOf = [ "graphical-session.target" ];
+    Service.Environment = [
+      "GI_TYPELIB_PATH=${pkgs.gdk-pixbuf}/lib/girepository-1.0"
+      "PATH=/run/wrappers/bin:${config.home.profileDirectory}/bin:/run/current-system/sw/bin:${tools}"
+    ];
   };
 
   xdg.configFile."btop/themes/catppuccin_mocha.theme".source = let
@@ -89,6 +120,11 @@
         # WakaTime
         wakatime-cli
       ];
+    };
+
+    quickshell = {
+      enable = true;
+      systemd.enable = true;
     };
 
     zoxide = {
