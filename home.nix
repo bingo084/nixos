@@ -24,6 +24,7 @@
     pkgs.brightnessctl
     pkgs.dust
     pkgs.google-chrome
+    pkgs.gst-thumbnailers
     pkgs.mactahoe-icon-theme
     pkgs.nautilus
     pkgs.qml-niri
@@ -51,6 +52,11 @@
   services.cliphist = {
     enable = true;
     extraOptions = [];
+  };
+
+  services.udiskie = {
+    enable = true;
+    tray = "never";
   };
 
   systemd.user.services.quickshell = let

@@ -76,6 +76,8 @@
     settings.default_session.command = "${pkgs.greetd}/bin/agreety --cmd niri-session";
   };
 
+  services.gvfs.enable = true;
+
   # Programs
   programs.fish.enable = true;
 
