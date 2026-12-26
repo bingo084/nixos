@@ -32,6 +32,7 @@
     pkgs.mactahoe-icon-theme
     pkgs.mark-shot
     pkgs.nautilus
+    pkgs.qq
     pkgs.splayer-next
     pkgs.telegram-desktop
     pkgs.wl-clipboard

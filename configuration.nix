@@ -100,6 +100,7 @@
   nixpkgs.config.allowUnfreePackages = [
     "apple_cursor"
     "google-chrome"
+    "qq"
   ];
   nixpkgs.overlays = [
     (final: _prev: {
