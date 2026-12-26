@@ -31,6 +31,7 @@
     pkgs.gst-thumbnailers
     pkgs.mactahoe-icon-theme
     pkgs.mark-shot
+    pkgs.mission-center
     pkgs.nautilus
     pkgs.qq
     pkgs.splayer-next
