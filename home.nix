@@ -21,6 +21,7 @@
   home.packages = [
     pkgs.adwaita-icon-theme
     pkgs.brightnessctl
+    pkgs.clapper
     pkgs.dust
     pkgs.google-chrome
     pkgs.gst-thumbnailers
