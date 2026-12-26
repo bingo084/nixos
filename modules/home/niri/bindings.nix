@@ -22,7 +22,7 @@ in {
 
       "Mod+Return" = titled "Open Terminal: kitty" { spawn = [ "kitty" ]; };
       "Mod+Space" = titled "Open Launcher" { spawn = [ "qs" "ipc" "call" "launcher" "toggle" ]; };
-      "Mod+B" = titled "Open Browser" { spawn-sh = "gtk-launch \"$(xdg-settings get default-web-browser)\""; };
+      "Mod+B" = titled "Open Browser" { spawn-sh = "${lib.getExe' pkgs.gtk3 "gtk-launch"} \"$(xdg-settings get default-web-browser)\""; };
       "Mod+E" = titled "Open File Manager: nautilus" { spawn = [ "nautilus" ]; };
       "ALT+V" = titled "Clipboard History" { spawn = [ "qs" "ipc" "call" "launcher" "clipboard" ]; };
 

@@ -111,6 +111,11 @@
       icons = "auto";
     };
 
+    firefox = {
+      enable = true;
+      languagePacks = ["zh-CN"];
+    };
+
     neovim = {
       enable = true;
       defaultEditor = true;
