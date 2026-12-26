@@ -11,7 +11,7 @@
     ./modules/home/git.nix
     ./modules/home/kitty
     ./modules/home/matugen
-    ./modules/home/neovim.nix
+    ./modules/home/neovim
     ./modules/home/niri
     ./modules/home/quickshell.nix
     ./modules/home/rbw.nix
