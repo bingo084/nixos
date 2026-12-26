@@ -1,0 +1,35 @@
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
+  home.packages = [
+    pkgs.qml-niri
+    pkgs.qt6.qtdeclarative
+    pkgs.qt6.qtimageformats
+  ];
+
+  home.gitClone.".config/quickshell" = "https://github.com/bingo084/quickshell-config.git";
+
+  programs.quickshell = {
+    enable = true;
+    systemd.enable = true;
+  };
+
+  systemd.user.services.quickshell = let
+    tools = lib.makeBinPath (with pkgs; [
+      cava
+      pulseaudio
+      qrencode
+      (python3.withPackages (ps: [ ps.pygobject3 ]))
+      wtype
+    ]);
+  in {
+    Unit.PartOf = [ "graphical-session.target" ];
+    Service.Environment = [
+      "GI_TYPELIB_PATH=${pkgs.gdk-pixbuf}/lib/girepository-1.0"
+      "PATH=/run/wrappers/bin:${config.home.profileDirectory}/bin:/run/current-system/sw/bin:${tools}"
+    ];
+  };
+}
