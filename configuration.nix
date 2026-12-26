@@ -76,6 +76,8 @@
   programs.seahorse.enable = true;
   security.rtkit.enable = true;
 
+  services.gnome.gcr-ssh-agent.enable = false;
+
   services.greetd = {
     enable = true;
     settings.default_session.command = "${pkgs.greetd}/bin/agreety --cmd niri-session";
@@ -112,6 +114,7 @@
       mactahoe-icon-theme = final.callPackage ./packages/mactahoe-icon-theme.nix {};
       mark-shot = final.callPackage ./packages/mark-shot.nix {};
       qml-niri = final.callPackage ./packages/qml-niri.nix {};
+      rbw-pinentry = final.callPackage ./packages/rbw-pinentry.nix {};
     })
   ];
 

@@ -14,6 +14,7 @@
     ./modules/home/neovim.nix
     ./modules/home/niri
     ./modules/home/quickshell.nix
+    ./modules/home/rbw.nix
     ./modules/home/rime
     ./modules/home/starship.nix
     ./modules/home/writable-config-file.nix
