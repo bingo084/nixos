@@ -79,7 +79,10 @@
       name = "qt6ct";
       package = pkgs.qt6Packages.qt6ct;
     };
-    qt6ctSettings.Appearance.icon_theme = "MacTahoe-light";
+    qt6ctSettings = {
+      Appearance.icon_theme = "MacTahoe-light";
+      Fonts.general = ''"Sarasa UI SC,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0"'';
+    };
   };
 
   services.cliphist = {
