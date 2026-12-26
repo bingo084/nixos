@@ -25,6 +25,7 @@
     pkgs.dust
     pkgs.google-chrome
     pkgs.mactahoe-icon-theme
+    pkgs.nautilus
     pkgs.qml-niri
     pkgs.qt6.qtdeclarative
     pkgs.qt6.qtimageformats
