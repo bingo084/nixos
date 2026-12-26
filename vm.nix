@@ -1,4 +1,9 @@
 { pkgs, ... }: {
+  home-manager.users.bingo.wayland.windowManager.niri.settings.output = {
+    _args = [ "Virtual-1" ];
+    mode = "1920x1080@60";
+  };
+
   # VirtIO GPU can stall on resume and leave Niri without an active output.
   systemd.sleep.settings.Sleep.AllowSuspend = false;
 
