@@ -25,6 +25,10 @@
   networking.hostName = "nixos-vm";
   networking.networkmanager.enable = true;
 
+  # Bluetooth
+  hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
+
   # Localization
   time.timeZone = "Asia/Shanghai";
 
