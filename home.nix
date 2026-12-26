@@ -40,7 +40,13 @@
     pkgs.wl-clipboard
   ];
 
-  home.sessionVariables.MANPAGER = "bat -plman";
+  home.sessionVariables = {
+    MANPAGER = "bat -plman";
+    SUDO_ASKPASS = pkgs.writeShellScript "sudo-askpass" ''
+      export GTK_IM_MODULE=gtk-im-context-simple
+      exec ${pkgs.seahorse}/libexec/seahorse/ssh-askpass "$@"
+    '';
+  };
 
   xdg.writableConfigFile = {
     "mark-shot/config.toml".settings = {
