@@ -33,6 +33,7 @@
     pkgs.mark-shot
     pkgs.nautilus
     pkgs.splayer-next
+    pkgs.telegram-desktop
     pkgs.wl-clipboard
   ];
 
