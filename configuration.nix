@@ -95,7 +95,10 @@
   };
 
   # Nix
-  nixpkgs.config.allowUnfreePackages = [ "apple_cursor" ];
+  nixpkgs.config.allowUnfreePackages = [
+    "apple_cursor"
+    "google-chrome"
+  ];
   nixpkgs.overlays = [
     (final: _prev: {
       mactahoe-icon-theme = final.callPackage ./packages/mactahoe-icon-theme.nix {};

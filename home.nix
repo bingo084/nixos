@@ -23,6 +23,7 @@
   home.packages = [
     pkgs.brightnessctl
     pkgs.dust
+    pkgs.google-chrome
     pkgs.mactahoe-icon-theme
     pkgs.qml-niri
     pkgs.qt6.qtdeclarative
