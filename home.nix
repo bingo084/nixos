@@ -1,4 +1,7 @@
-{ pkgs, ... }: {
+{
+  pkgs,
+  ...
+}: {
   imports = [
     ./modules/home/btop.nix
     ./modules/home/fcitx5.nix
@@ -6,13 +9,13 @@
     ./modules/home/git-clone.nix
     ./modules/home/git.nix
     ./modules/home/kitty
-    ./modules/home/mark-shot
     ./modules/home/matugen
     ./modules/home/neovim.nix
     ./modules/home/niri
     ./modules/home/quickshell.nix
     ./modules/home/rime
     ./modules/home/starship.nix
+    ./modules/home/writable-config-file.nix
     ./modules/home/yazi.nix
   ];
 
@@ -26,11 +29,26 @@
     pkgs.google-chrome
     pkgs.gst-thumbnailers
     pkgs.mactahoe-icon-theme
+    pkgs.mark-shot
     pkgs.nautilus
     pkgs.wl-clipboard
   ];
 
   home.sessionVariables.MANPAGER = "bat -plman";
+
+  xdg.writableConfigFile = {
+    "mark-shot/config.toml".settings = {
+      capture = {
+        hide_own_windows = false;
+        middle_click_action = "pin";
+      };
+      startup.selection_loupe = false;
+      ui = {
+        language = "chinese";
+        theme = "system";
+      };
+    };
+  };
 
   qt = {
     enable = true;
