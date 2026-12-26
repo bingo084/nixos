@@ -69,6 +69,7 @@
   };
 
   programs.niri.enable = true;
+  programs.seahorse.enable = true;
   security.rtkit.enable = true;
 
   services.greetd = {
