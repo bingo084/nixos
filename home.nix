@@ -21,6 +21,7 @@
   home.stateVersion = "26.11";
 
   home.packages = [
+    pkgs.adwaita-icon-theme
     pkgs.brightnessctl
     pkgs.dust
     pkgs.google-chrome
