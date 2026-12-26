@@ -1,0 +1,15 @@
+{% set jump_user = rbw("Shannon", "JumpUser") -%}
+Host bingo-server
+    HostName {{ rbw("Personal", "Host") }}
+    User {{ rbw("Personal", "User") }}
+
+Host shannon epoch-test epoch-prod
+    HostName {{ rbw("Shannon", "JumpHost") }}
+    Port {{ rbw("Shannon", "JumpPort") }}
+
+Host shannon
+    User {{ jump_user }}
+Host epoch-test
+    User {{ jump_user }}@{{ rbw("Shannon", "EpochTest") }}
+Host epoch-prod
+    User {{ jump_user }}@{{ rbw("Shannon", "EpochProd") }}

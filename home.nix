@@ -17,6 +17,7 @@
     ./modules/home/rbw.nix
     ./modules/home/rime
     ./modules/home/secrets
+    ./modules/home/ssh
     ./modules/home/starship.nix
     ./modules/home/writable-config-file.nix
     ./modules/home/yazi.nix
