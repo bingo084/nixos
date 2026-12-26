@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   ...
 }: {
@@ -31,6 +32,7 @@
     pkgs.mactahoe-icon-theme
     pkgs.mark-shot
     pkgs.nautilus
+    pkgs.splayer-next
     pkgs.wl-clipboard
   ];
 
@@ -46,6 +48,17 @@
       ui = {
         language = "chinese";
         theme = "system";
+      };
+    };
+
+    "SPlayer-Next/app-data/config/settings.json" = {
+      mode = "merge";
+      settings = {
+        cache.songCache.enabled = true;
+        download.quality = "hi-res";
+        hotkeys.globalEnabled = false;
+        library.scanDirs = [ "${config.home.homeDirectory}/Music" ];
+        player.autoPlay = true;
       };
     };
   };
