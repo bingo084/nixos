@@ -61,12 +61,12 @@
   # Desktop
   fonts = {
     packages = [
-      pkgs.maple-mono.NL-NF-CN
+      pkgs.nerd-fonts.jetbrains-mono
       pkgs.sarasa-gothic
     ];
 
     fontconfig.defaultFonts = {
-      monospace = [ "Maple Mono NL NF CN" "Noto Sans Mono CJK SC" ];
+      monospace = [ "JetBrainsMonoNL Nerd Font" "Sarasa Mono SC" "Noto Sans Mono CJK SC" ];
       sansSerif = [ "Sarasa UI SC" "Noto Sans CJK SC" ];
       serif = [ "Noto Serif CJK SC" ];
     };
