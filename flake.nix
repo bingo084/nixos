@@ -16,6 +16,7 @@
     nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
       modules = [
         ./configuration.nix
+        ./vm.nix
         home-manager.nixosModules.home-manager
       ];
     };
