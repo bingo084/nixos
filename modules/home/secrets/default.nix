@@ -10,10 +10,17 @@
     name = "sync-secrets";
     runtimeInputs = [ pkgs.rbw ];
     text = ''
-      exec ${python}/bin/python3 ${./render.py} ${manifest} "$@"
+      ${python}/bin/python3 ${./render.py} ${manifest} "$@"
+      ${config.home.afterSyncSecrets}
     '';
   };
 in {
+  options.home.afterSyncSecrets = lib.mkOption {
+    type = lib.types.lines;
+    default = "";
+    description = "Shell commands to run after a successful sync-secrets.";
+  };
+
   options.home.secretFiles = lib.mkOption {
     type = lib.types.attrsOf lib.types.path;
     default = {};
