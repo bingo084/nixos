@@ -1,4 +1,8 @@
-{ pkgs, ... }: let
+{
+  lib,
+  pkgs,
+  ...
+}: let
   optionalInclude = path: {
     include._args = [ path ];
     include._props.optional = true;
@@ -87,6 +91,9 @@ in {
       };
 
       prefer-no-csd = {};
+
+      spawn-at-startup = [ "Telegram" ];
+      spawn-sh-at-startup = "${lib.getExe' pkgs.gtk3 "gtk-launch"} \"$(xdg-settings get default-web-browser)\"";
     };
   };
 }
