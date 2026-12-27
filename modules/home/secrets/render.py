@@ -1,6 +1,7 @@
 """Render Home Manager templates using the local rbw vault."""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -30,8 +31,41 @@ def update(path, template):
         tmp.replace(path)
 
 
-if "--activation" in sys.argv and subprocess.run(["rbw", "unlocked"], timeout=5).returncode:
-    sys.exit("rbw is locked or unavailable.")
+def setup_rbw():
+    config = subprocess.run(["rbw", "config", "show"], capture_output=True)
+    if config.returncode == 0 and json.loads(config.stdout).get("email"):
+        return
+    if not sys.stdin.isatty():
+        sys.exit("Run sync-secrets in a terminal to configure rbw.")
+
+    domain = input("Vaultwarden domain: ").strip().removeprefix("https://").rstrip("/")
+    email = input("Vaultwarden email: ").strip()
+    if not domain or "/" in domain or not email:
+        sys.exit("Enter a Vaultwarden domain and email.")
+
+    # Set email last so interrupted setup can be retried.
+    os.umask(0o077)
+    for key, value in [
+        ("base_url", f"https://{domain}"),
+        ("pinentry", "rbw-pinentry"),
+        ("email", email),
+    ]:
+        if subprocess.run(["rbw", "config", "set", key, value]).returncode:
+            sys.exit(f"Failed to set rbw {key}.")
+
+
+try:
+    if "--activation" in sys.argv:
+        if subprocess.run(["rbw", "unlocked"], timeout=5).returncode:
+            sys.exit("Run sync-secrets to initialize or unlock rbw.")
+    else:
+        setup_rbw()
+        if subprocess.run(["rbw", "unlock"]).returncode:
+            sys.exit("Failed to unlock rbw.")
+except (EOFError, KeyboardInterrupt):
+    sys.exit("Setup cancelled.")
+except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+    sys.exit(f"Cannot prepare rbw ({type(error).__name__}).")
 
 env = Environment(undefined=StrictUndefined, keep_trailing_newline=True)
 failed = False
