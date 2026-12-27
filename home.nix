@@ -5,6 +5,7 @@
 }: {
   imports = [
     ./modules/home/btop.nix
+    ./modules/home/codex.nix
     ./modules/home/fcitx5.nix
     ./modules/home/fish.nix
     ./modules/home/git-clone.nix
