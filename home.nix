@@ -19,6 +19,7 @@
     ./modules/home/secrets
     ./modules/home/ssh
     ./modules/home/starship.nix
+    ./modules/home/wallpaper
     ./modules/home/writable-config-file.nix
     ./modules/home/yazi.nix
   ];
@@ -33,6 +34,7 @@
     pkgs.dust
     pkgs.google-chrome
     pkgs.gst-thumbnailers
+    pkgs.jq
     pkgs.mactahoe-icon-theme
     pkgs.mark-shot
     pkgs.mission-center
@@ -81,10 +83,6 @@
     platformTheme = {
       name = "qt6ct";
       package = pkgs.qt6Packages.qt6ct;
-    };
-    qt6ctSettings = {
-      Appearance.icon_theme = "MacTahoe-light";
-      Fonts.general = ''"Sarasa UI SC,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0"'';
     };
   };
 
