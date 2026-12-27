@@ -27,6 +27,8 @@
 
   home.stateVersion = "26.11";
 
+  home.secretFiles.".config/nix/nix.conf" = ./modules/home/nix.conf.tmpl;
+
   home.packages = [
     pkgs.adwaita-icon-theme
     pkgs.android-tools

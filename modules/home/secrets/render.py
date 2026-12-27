@@ -12,10 +12,11 @@ from jinja2 import Environment, StrictUndefined
 
 
 @cache
-def rbw(item, field):
-    value = subprocess.check_output(
-        ["rbw", "get", "--field", field, item], text=True, timeout=15
-    ).rstrip("\n")
+def rbw(item, field, user=None):
+    args = ["rbw", "get", "--field", field, item]
+    if user is not None:
+        args.append(user)
+    value = subprocess.check_output(args, text=True, timeout=15).rstrip("\n")
     if not value.strip() or len(value.splitlines()) != 1:
         raise ValueError("Expected a non-empty, single-line field")
     return value
