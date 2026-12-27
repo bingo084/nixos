@@ -40,9 +40,19 @@
     pkgs.jq
     pkgs.mactahoe-icon-theme
     pkgs.mark-shot
-    pkgs.mission-center
+    # Remove once nixpkgs includes NixOS/nixpkgs#607267 (nvtop source path).
+    (pkgs.mission-center.overrideAttrs (old: {
+      postPatch =
+        builtins.replaceStrings
+        [ "build/native/nvtop-src" ]
+        [ "build/magpie-platform-linux/native/nvtop-src" ]
+        old.postPatch;
+    }))
     pkgs.nautilus
-    pkgs.qq
+    # Remove once nixpkgs includes NixOS/nixpkgs#607145 (Nettle 3 for librtmp.so).
+    (pkgs.qq.overrideAttrs (old: {
+      buildInputs = old.buildInputs ++ [ pkgs.nettle_3 ];
+    }))
     pkgs.splayer-next
     pkgs.telegram-desktop
     pkgs.wl-clipboard
