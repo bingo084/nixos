@@ -39,6 +39,7 @@
     pkgs.google-chrome
     pkgs.gst-thumbnailers
     pkgs.jq
+    pkgs.kdePackages.polkit-kde-agent-1
     pkgs.mactahoe-icon-theme
     pkgs.mark-shot
     # Remove once nixpkgs includes NixOS/nixpkgs#607267 (nvtop source path).
@@ -66,6 +67,9 @@
       exec ${pkgs.seahorse}/libexec/seahorse/ssh-askpass "$@"
     '';
   };
+
+  xdg.configFile."systemd/user/graphical-session.target.wants/plasma-polkit-agent.service".source =
+    "${pkgs.kdePackages.polkit-kde-agent-1}/share/systemd/user/plasma-polkit-agent.service";
 
   xdg.writableConfigFile = {
     "mark-shot/config.toml".settings = {
