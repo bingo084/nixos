@@ -1,0 +1,8 @@
+{
+  "weather_host": {{ rbw("和风天气", "ApiHost") | tojson }},
+  "weather_key": {{ rbw("和风天气", "ApiKey") | tojson }},
+  "tencent_map": {
+    "key": {{ rbw("TencentMap", "Key") | tojson }},
+    "secret_key": {{ rbw("TencentMap", "SecretKey") | tojson }}
+  }
+}

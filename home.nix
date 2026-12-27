@@ -13,7 +13,7 @@
     ./modules/home/matugen
     ./modules/home/neovim
     ./modules/home/niri
-    ./modules/home/quickshell.nix
+    ./modules/home/quickshell
     ./modules/home/rbw.nix
     ./modules/home/rime
     ./modules/home/secrets
