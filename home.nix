@@ -27,6 +27,7 @@
 
   home.packages = [
     pkgs.adwaita-icon-theme
+    pkgs.android-tools
     pkgs.brightnessctl
     pkgs.clapper
     pkgs.dust
