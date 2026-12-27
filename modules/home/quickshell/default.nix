@@ -21,6 +21,8 @@
   systemd.user.services.quickshell = let
     tools = lib.makeBinPath (with pkgs; [
       cava
+      iw
+      networkmanagerapplet
       pulseaudio
       qrencode
       (python3.withPackages (ps: [ ps.pygobject3 ]))
