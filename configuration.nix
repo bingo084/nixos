@@ -101,7 +101,13 @@
 
   services.greetd = {
     enable = true;
-    settings.default_session.command = "${pkgs.greetd}/bin/agreety --cmd niri-session";
+    settings = {
+      default_session.command = "${pkgs.greetd}/bin/agreety --cmd niri-session";
+      initial_session = {
+        command = "niri-session";
+        user = "bingo";
+      };
+    };
   };
 
   services.gvfs.enable = true;
