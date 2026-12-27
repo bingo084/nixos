@@ -58,5 +58,9 @@
     # Tabs
     map ctrl+' next_tab
     map ctrl+; previous_tab
+
+    # Codex
+    map ctrl+. kitten ${./codex_toggle.py}
+    map --when-focus-on var:IS_NVIM ctrl+.
   '';
 }
