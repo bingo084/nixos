@@ -1,4 +1,9 @@
-{ pkgs, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
   imports = [ ./hardware-configuration.nix ];
 
   # Boot
@@ -24,6 +29,22 @@
   # Networking
   networking.hostName = "nixos-vm";
   networking.networkmanager.enable = true;
+
+  services.mihomo = {
+    enable = lib.mkDefault true;
+    configFile = "/home/bingo/.config/mihomo/mihomo.yaml";
+    processesInfo = true;
+    tunMode = true;
+  };
+
+  # Only the initial clone signals a start. Editing YAML never starts the service.
+  systemd = lib.mkIf config.services.mihomo.enable {
+    services.mihomo.unitConfig.ConditionPathExists = config.services.mihomo.configFile;
+    paths.mihomo = {
+      wantedBy = [ "multi-user.target" ];
+      pathConfig.PathChanged = "/home/bingo/.config/mihomo/.git/clone-complete";
+    };
+  };
 
   # Bluetooth
   hardware.bluetooth.enable = true;

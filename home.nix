@@ -12,6 +12,7 @@
     ./modules/home/git.nix
     ./modules/home/kitty
     ./modules/home/matugen
+    ./modules/home/mihomo.nix
     ./modules/home/neovim
     ./modules/home/niri
     ./modules/home/quickshell
