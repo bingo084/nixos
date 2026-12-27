@@ -24,6 +24,7 @@
       pulseaudio
       qrencode
       (python3.withPackages (ps: [ ps.pygobject3 ]))
+      websocat
       wtype
     ]);
   in {
