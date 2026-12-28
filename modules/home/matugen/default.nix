@@ -38,10 +38,6 @@ in {
         input_path = "${./niri-colors.kdl}";
         output_path = "~/.config/niri/generated/colors.kdl";
       };
-      qt6ct = {
-        input_path = "${./qt6ct.conf}";
-        output_path = "~/.config/qt6ct/qt6ct.conf";
-      };
       quickshell = {
         input_path = "${./quickshell-colors.json}";
         output_path = "~/.config/quickshell/config/colors.json";

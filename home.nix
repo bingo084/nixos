@@ -28,10 +28,23 @@
 
   home.stateVersion = "26.11";
 
+  gtk = {
+    enable = true;
+    iconTheme = {
+      name = "MoreWaita";
+      package = pkgs.symlinkJoin {
+        name = "morewaita-with-legacy";
+        paths = [
+          pkgs.morewaita-icon-theme
+          pkgs.adwaita-icon-theme-legacy
+        ];
+      };
+    };
+  };
+
   home.secretFiles.".config/nix/nix.conf" = ./modules/home/nix.conf.tmpl;
 
   home.packages = [
-    pkgs.adwaita-icon-theme
     pkgs.android-tools
     pkgs.brightnessctl
     pkgs.clapper
@@ -97,13 +110,7 @@
     };
   };
 
-  qt = {
-    enable = true;
-    platformTheme = {
-      name = "qt6ct";
-      package = pkgs.qt6Packages.qt6ct;
-    };
-  };
+  qt.enable = true;
 
   services.cliphist = {
     enable = true;
