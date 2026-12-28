@@ -46,18 +46,17 @@ in {
   };
 
   systemd.user.services = {
-    # Generate colors once, after the local wallpaper has been selected.
-    wallpaper-switch = {
-      Unit.Before = [ "matugen.service" "quickshell.service" ];
-      Service.ExecStartPost = lib.getExe colors;
-    };
+    wallpaper-switch.Service.ExecStartPost = lib.getExe colors;
 
-    quickshell.Unit = {
-      Wants = [ "matugen.service" ];
-      After = [ "matugen.service" ];
-    };
+    # Reuse the last palette while wallpaper-switch prepares the next one.
+    quickshell.Service.ExecStartPre = pkgs.writeShellScript "ensure-quickshell-colors" ''
+      if [[ ! -s "$HOME/.config/quickshell/config/colors.json" ]]; then
+        exec ${lib.getExe colors}
+      fi
+    '';
 
     matugen = {
+      Install.WantedBy = session;
       Unit = {
         Description = "Follow the desktop color scheme with Matugen";
         After = session;
