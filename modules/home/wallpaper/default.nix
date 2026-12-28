@@ -6,7 +6,7 @@
   session = [ "graphical-session.target" ];
   switch = pkgs.writeShellApplication {
     name = "wallpaper-switch";
-    runtimeInputs = with pkgs; [ acl awww findutils jq ];
+    runtimeInputs = with pkgs; [ awww findutils jq ];
     text = builtins.readFile ./switch.sh;
   };
   refill = pkgs.writeShellApplication {

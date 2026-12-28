@@ -31,6 +31,7 @@ in {
         (optionalInclude "generated/monitors.kdl")
         (optionalInclude "generated/colors.kdl")
 
+        { spawn-sh-at-startup = "exec qs --no-duplicate --path ~/.config/quickshell/lock/shell.qml"; }
         { spawn-sh-at-startup = "${lib.getExe' pkgs.gtk3 "gtk-launch"} \"$(xdg-settings get default-web-browser)\""; }
         { spawn-at-startup = [ "Telegram" ]; }
 

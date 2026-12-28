@@ -10,7 +10,6 @@ id=${BASH_REMATCH[1]}
 cd "$HOME/.cache"
 # awww remembers the supplied path for login and hotplug.
 cp -- "$queue/$name" wallpaper.jpg.new
-setfacl -m u:greeter:r-- wallpaper.jpg.new
 mv --backup=simple --suffix=.old wallpaper.jpg.new wallpaper.jpg
 if ! awww img --transition-type any --transition-fps 255 "$HOME/.cache/wallpaper.jpg"; then
     # Keep the queued image for retry and use the previous palette.
