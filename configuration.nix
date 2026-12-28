@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [ ./hardware-configuration.nix ./modules/greetd.nix ];
 
   # Boot
   boot.loader.systemd-boot = {
@@ -98,17 +98,6 @@
   security.rtkit.enable = true;
 
   services.gnome.gcr-ssh-agent.enable = false;
-
-  services.greetd = {
-    enable = true;
-    settings = {
-      default_session.command = "${pkgs.greetd}/bin/agreety --cmd niri-session";
-      initial_session = {
-        command = "niri-session";
-        user = "bingo";
-      };
-    };
-  };
 
   services.gvfs.enable = true;
   services.power-profiles-daemon.enable = true;
