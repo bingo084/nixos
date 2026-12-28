@@ -53,7 +53,6 @@
     pkgs.gst-thumbnailers
     pkgs.jq
     pkgs.kdePackages.polkit-kde-agent-1
-    pkgs.mactahoe-icon-theme
     pkgs.mark-shot
     # Remove once nixpkgs includes NixOS/nixpkgs#607267 (nvtop source path).
     (pkgs.mission-center.overrideAttrs (old: {

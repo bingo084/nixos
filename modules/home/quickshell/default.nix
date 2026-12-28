@@ -10,6 +10,8 @@
     pkgs.qt6.qtimageformats
   ];
 
+  xdg.dataFile."icons/UserOriginal".source = config.lib.file.mkOutOfStoreSymlink "${config.home.profileDirectory}/share/icons/hicolor";
+
   home.gitClone.".config/quickshell" = "https://github.com/bingo084/quickshell-config.git";
   home.secretFiles.".local/share/quickshell/weather.json" = ./weather.json.tmpl;
 

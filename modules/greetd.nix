@@ -9,7 +9,6 @@
     name = "qs-greeter";
     runtimeInputs = with pkgs; [ brightnessctl coreutils gnugrep systemd ];
     text = ''
-      export XDG_DATA_DIRS=${pkgs.morewaita-icon-theme}/share:/run/current-system/sw/share
       export QT_QPA_PLATFORM=wayland QT_WAYLAND_DISABLE_WINDOWDECORATION=1
       # Cage releases the VT before the user compositor takes over.
       if [[ -t 1 ]]; then printf '\033[H\033[2J'; fi
