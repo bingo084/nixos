@@ -4,12 +4,13 @@ mkdir -p "$queue"
 mapfile -t images < <(find "$queue" -maxdepth 1 -type f -name 'wallhaven-*' -printf '%T@ %f\n' | sort -n)
 if ((${#images[@]} == 0)); then exit 0; fi
 
-name=${images[0]#* }
+file=${images[0]#* }
+name=${file/%.png.jpg/.png}
 [[ "$name" =~ ^wallhaven-([a-z0-9]{6})\.(jpg|png)$ ]] || exit 1
 id=${BASH_REMATCH[1]}
 cd "$HOME/.cache"
 # awww remembers the supplied path for login and hotplug.
-cp -- "$queue/$name" wallpaper.jpg.new
+cp -- "$queue/$file" wallpaper.jpg.new
 mv --backup=simple --suffix=.old wallpaper.jpg.new wallpaper.jpg
 if ! awww img --transition-type any --transition-fps 255 "$HOME/.cache/wallpaper.jpg"; then
     # Keep the queued image for retry and use the previous palette.
@@ -24,4 +25,4 @@ rm -f wallpaper.jpg.old
 jq -n --arg id "$id" --arg filename "$name" \
     '{id: $id, filename: $filename, url: ("https://wallhaven.cc/w/" + $id),
       path: ("https://w.wallhaven.cc/full/" + $id[0:2] + "/" + $filename)}' > wallpaper.json
-rm -- "$queue/$name"
+rm -- "$queue/$file"

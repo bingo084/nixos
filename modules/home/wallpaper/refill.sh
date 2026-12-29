@@ -8,7 +8,7 @@ if ((${#images[@]} >= pool_size)); then exit 0; fi
 
 current=$(jq -r '.filename // empty' ../wallpaper.json 2>/dev/null || true)
 tmp=$(mktemp .refill.XXXXXX)
-trap 'rm -f -- "$tmp"' EXIT
+trap 'rm -f -- "$tmp" "$tmp.jpg"' EXIT
 
 # Refill for at most five minutes; leave any remaining deficit for the next run.
 deadline=$((SECONDS + 300))
@@ -37,14 +37,23 @@ for page in $(shuf -i "1-$last_page"); do
         [[ "$image_url" == https://w.wallhaven.cc/full/* ]] || continue
         name=${image_url##*/}
         [[ "$name" =~ ^wallhaven-[a-z0-9]{6}\.(jpg|png)$ ]] || continue
-        [[ -e "$name" || "$name" == "$current" ]] && continue
+        [[ -e "$name" || -e "$name.jpg" || "$name" == "$current" ]] && continue
 
         if ! fetch --output "$tmp" "$image_url"; then continue; fi
-        if ! errors=$(magick -define profile:skip=APP "$tmp" null: 2>&1) || [[ -n "$errors" ]]; then
+        # Validate JPEGs without re-encoding. Keep the original PNG name for Wallhaven.
+        output=(null:)
+        if [[ "$name" == *.png ]]; then
+            output=(-background '#181a1d' -alpha remove -quality 90 "$tmp.jpg")
+        fi
+        if ! errors=$(magick -define profile:skip=APP "$tmp" "${output[@]}" 2>&1) || [[ -n "$errors" ]]; then
             printf 'wallpaper-refill: skipped invalid %s\n%s\n' "$name" "$errors" >&2
             continue
         fi
-        mv -- "$tmp" "$name"
+        if [[ "$name" == *.png ]]; then
+            mv -- "$tmp.jpg" "$name.jpg"
+        else
+            mv -- "$tmp" "$name"
+        fi
         images=(wallhaven-*)
 
         # The first download should appear without waiting for the next timer.
