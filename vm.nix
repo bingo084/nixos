@@ -1,4 +1,18 @@
 { pkgs, ... }: {
+  # VM only. Activating a user-writable flake effectively grants root access.
+  security.sudo.extraRules = [
+    {
+      runAs = "root";
+      users = [ "bingo" ];
+      commands = [
+        {
+          command = "/run/current-system/sw/bin/nixos-rebuild switch --flake /home/bingo/nixos\\#nixos-vm";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
+
   # VirtIO GPU can stall on resume and leave Niri without an active output.
   systemd.sleep.settings.Sleep.AllowSuspend = false;
 
