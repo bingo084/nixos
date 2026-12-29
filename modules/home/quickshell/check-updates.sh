@@ -9,7 +9,7 @@ nix flake metadata --refresh --reference-lock-file "$tmp/empty.lock" \
 packages() {
   nix eval --offline --no-update-lock-file --no-write-lock-file \
     --option allow-import-from-derivation false --reference-lock-file "$1" \
-    --json ".#nixosConfigurations.$host.config" --apply "$inventory" |
+    --json ".#nixosConfigurations.$host" --apply "$inventory" |
     jq -e 'map(select(.version != "")) | unique | group_by(.name) |
       map({key: .[0].name, value: map(.version)}) | from_entries | select(length > 0)'
 }
