@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  osConfig,
   pkgs,
   ...
 }: {
@@ -21,8 +22,15 @@
   };
 
   systemd.user.services.quickshell = let
+    checkUpdates = pkgs.callPackage ./check-updates.nix {
+      flakeDir = "${config.home.homeDirectory}/Projects/nixos";
+      host = osConfig.networking.hostName;
+      nix = osConfig.nix.package;
+      inherit (config.home) username;
+    };
     tools = lib.makeBinPath (with pkgs; [
       cava
+      checkUpdates
       iw
       networkmanagerapplet
       pulseaudio
