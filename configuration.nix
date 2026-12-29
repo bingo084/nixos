@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  nix-packages,
   pkgs,
   ...
 }: {
@@ -141,11 +142,11 @@
     "qq"
   ];
   nixpkgs.overlays = [
+    (final: _prev: import nix-packages { pkgs = final; })
     (final: _prev: {
       hitahoe-icon-theme = final.callPackage ./packages/hitahoe-icon-theme.nix {};
       mactahoe-icon-theme = final.callPackage ./packages/mactahoe-icon-theme.nix {};
       mark-shot = final.callPackage ./packages/mark-shot.nix {};
-      qml-niri = final.callPackage ./packages/qml-niri.nix {};
       rbw-pinentry = final.callPackage ./packages/rbw-pinentry.nix {};
     })
   ];
