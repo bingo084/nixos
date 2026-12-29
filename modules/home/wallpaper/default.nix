@@ -26,7 +26,6 @@ in {
         PartOf = session;
         OnSuccess = [ "wallpaper-refill.service" ];
       };
-      Install.WantedBy = session;
       Service = {
         Type = "oneshot";
         ExecStart = lib.getExe switch;
@@ -46,12 +45,31 @@ in {
     };
   };
 
-  systemd.user.timers.wallpaper-switch = {
-    Unit = {
-      Description = "Rotate the wallpaper every 30 minutes";
-      PartOf = session;
+  systemd.user.timers = {
+    # awww restores the last wallpaper. Only bootstrap an empty cache.
+    wallpaper-initial = {
+      Unit = {
+        ConditionPathExists = "!%h/.cache/wallpaper.jpg";
+        PartOf = session;
+      };
+      Timer = {
+        AccuracySec = "1s";
+        OnActiveSec = "0";
+        Unit = "wallpaper-switch.service";
+      };
+      Install.WantedBy = session;
     };
-    Timer.OnUnitActiveSec = "30min";
-    Install.WantedBy = session;
+
+    wallpaper-switch = {
+      Unit = {
+        Description = "Rotate the wallpaper every 30 minutes";
+        PartOf = session;
+      };
+      Timer = {
+        OnActiveSec = "30min";
+        OnUnitActiveSec = "30min";
+      };
+      Install.WantedBy = session;
+    };
   };
 }

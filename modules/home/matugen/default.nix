@@ -48,7 +48,7 @@ in {
   systemd.user.services = {
     wallpaper-switch.Service.ExecStartPost = lib.getExe colors;
 
-    # Reuse the last palette while wallpaper-switch prepares the next one.
+    # Reuse the last palette unless it is missing.
     quickshell.Service.ExecStartPre = pkgs.writeShellScript "ensure-quickshell-colors" ''
       if [[ ! -s "$HOME/.config/quickshell/config/colors.json" ]]; then
         exec ${lib.getExe colors}
