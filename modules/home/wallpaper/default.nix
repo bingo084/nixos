@@ -4,72 +4,53 @@
   ...
 }: let
   session = [ "graphical-session.target" ];
-  switch = pkgs.writeShellApplication {
-    name = "wallpaper-switch";
-    runtimeInputs = with pkgs; [ awww findutils jq ];
-    text = builtins.readFile ./switch.sh;
+  wallpaper = pkgs.writeShellApplication {
+    name = "wallpaper";
+    runtimeInputs = with pkgs; [ awww curl imagemagick jq systemd util-linux ];
+    text = builtins.readFile ./wallpaper.sh;
   };
-  refill = pkgs.writeShellApplication {
-    name = "wallpaper-refill";
-    runtimeInputs = with pkgs; [ curl imagemagick jq systemd ];
-    text = builtins.readFile ./refill.sh;
+  unit = {
+    After = session ++ [ "awww.service" "matugen.service" ];
+    Wants = [ "awww.service" "matugen.service" ];
+    PartOf = session;
   };
 in {
   services.awww.enable = true;
 
   systemd.user.services = {
     wallpaper-switch = {
-      Unit = {
-        Description = "Display the oldest queued wallpaper";
-        After = session ++ [ "awww.service" ];
-        Wants = [ "awww.service" ];
-        PartOf = session;
-        OnSuccess = [ "wallpaper-refill.service" ];
-      };
+      Unit =
+        unit
+        // {
+          Description = "Display the oldest queued wallpaper";
+          OnSuccess = [ "wallpaper-refill.service" ];
+        };
       Service = {
         Type = "oneshot";
-        ExecStart = lib.getExe switch;
+        ExecStart = "${lib.getExe wallpaper} switch";
       };
     };
 
     wallpaper-refill = {
-      Unit = {
-        Description = "Refill the Wallhaven queue";
-        PartOf = session;
-      };
+      Install.WantedBy = session;
+      Unit = unit // { Description = "Initialize the wallpaper and refill the Wallhaven queue"; };
       Service = {
         Type = "oneshot";
-        ExecStart = lib.getExe refill;
+        ExecStart = "${lib.getExe wallpaper} refill";
         TimeoutStartSec = "6min";
       };
     };
   };
 
-  systemd.user.timers = {
-    # awww restores the last wallpaper. Only bootstrap an empty cache.
-    wallpaper-initial = {
-      Unit = {
-        ConditionPathExists = "!%h/.cache/wallpaper.jpg";
-        PartOf = session;
-      };
-      Timer = {
-        AccuracySec = "1s";
-        OnActiveSec = "0";
-        Unit = "wallpaper-switch.service";
-      };
-      Install.WantedBy = session;
+  systemd.user.timers.wallpaper-switch = {
+    Unit = {
+      Description = "Rotate the wallpaper every 30 minutes";
+      PartOf = session;
     };
-
-    wallpaper-switch = {
-      Unit = {
-        Description = "Rotate the wallpaper every 30 minutes";
-        PartOf = session;
-      };
-      Timer = {
-        OnActiveSec = "30min";
-        OnUnitActiveSec = "30min";
-      };
-      Install.WantedBy = session;
+    Timer = {
+      OnActiveSec = "30min";
+      OnUnitActiveSec = "30min";
     };
+    Install.WantedBy = session;
   };
 }
