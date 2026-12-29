@@ -6,7 +6,7 @@
       users = [ "bingo" ];
       commands = [
         {
-          command = "/run/current-system/sw/bin/nixos-rebuild switch --flake /home/bingo/nixos\\#nixos-vm";
+          command = "/run/current-system/sw/bin/nixos-rebuild switch --flake /home/bingo/Projects/nixos\\#nixos-vm";
           options = [ "NOPASSWD" ];
         }
       ];
