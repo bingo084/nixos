@@ -23,11 +23,11 @@
     "nix-packages": {
       "flake": false,
       "locked": {
-        "lastModified": 1798551204,
-        "narHash": "sha256-iyi8aFCeoOgSpZ9EnMifnXVrM4auq1+BeHqycnTZGlo=",
+        "lastModified": 1798553438,
+        "narHash": "sha256-IRnW8RssrABoXV8FdPamu4hWyvo1lFqUzBVV4/i4ZcE=",
         "owner": "bingo084",
         "repo": "nix-packages",
-        "rev": "8e80a6427d07a353e3e7b1dd9e476b68f795f05b",
+        "rev": "de92466c16ee7124a56795774619fdee1d0b75af",
         "type": "github"
       },
       "original": {

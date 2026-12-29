@@ -146,7 +146,6 @@
     (final: _prev: {
       hitahoe-icon-theme = final.callPackage ./packages/hitahoe-icon-theme.nix {};
       mactahoe-icon-theme = final.callPackage ./packages/mactahoe-icon-theme.nix {};
-      mark-shot = final.callPackage ./packages/mark-shot.nix {};
       rbw-pinentry = final.callPackage ./packages/rbw-pinentry.nix {};
     })
   ];
