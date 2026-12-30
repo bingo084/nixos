@@ -58,10 +58,7 @@
     pkgs.mission-center
     pkgs.nautilus
     pkgs.pavucontrol
-    # Remove once nixpkgs includes NixOS/nixpkgs#607145 (Nettle 3 for librtmp.so).
-    (pkgs.qq.overrideAttrs (old: {
-      buildInputs = old.buildInputs ++ [ pkgs.nettle_3 ];
-    }))
+    pkgs.qq
     pkgs.splayer-next
     pkgs.telegram-desktop
     pkgs.wl-clipboard
