@@ -55,14 +55,7 @@
     pkgs.jq
     pkgs.kdePackages.polkit-kde-agent-1
     pkgs.mark-shot
-    # Remove once nixpkgs includes NixOS/nixpkgs#607267 (nvtop source path).
-    (pkgs.mission-center.overrideAttrs (old: {
-      postPatch =
-        builtins.replaceStrings
-        [ "build/native/nvtop-src" ]
-        [ "build/magpie-platform-linux/native/nvtop-src" ]
-        old.postPatch;
-    }))
+    pkgs.mission-center
     pkgs.nautilus
     pkgs.pavucontrol
     # Remove once nixpkgs includes NixOS/nixpkgs#607145 (Nettle 3 for librtmp.so).
