@@ -1,3 +1,4 @@
 space_around_brackets = true
 preserve_one_line_attr_sets = true
 if_then_on_one_line = true
+indent_arguments = true

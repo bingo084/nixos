@@ -81,5 +81,5 @@ in {
 
   config.home.activation.writableConfigFile =
     lib.hm.dag.entryAfter [ "writeBoundary" ]
-    (lib.concatMapAttrsStringSep "\n" apply config.xdg.writableConfigFile);
+      (lib.concatMapAttrsStringSep "\n" apply config.xdg.writableConfigFile);
 }

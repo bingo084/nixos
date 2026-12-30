@@ -1,4 +1,8 @@
-{ lib, pkgs, ... }: let
+{
+  lib,
+  pkgs,
+  ...
+}: let
   playerctl = lib.getExe pkgs.playerctl;
 
   workspaceKeys = lib.mergeAttrsList (map (i: let

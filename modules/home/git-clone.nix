@@ -24,5 +24,5 @@ in {
       "onFilesChange"
       "reloadSystemd"
     ]
-    (lib.concatMapAttrsStringSep "\n" clone config.home.gitClone);
+      (lib.concatMapAttrsStringSep "\n" clone config.home.gitClone);
 }
