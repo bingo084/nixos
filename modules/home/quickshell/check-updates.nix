@@ -30,6 +30,8 @@ writeShellApplication {
         in {
           name = p.pname or parsed.name;
           version = p.version or parsed.version;
+          changelog = p.meta.changelog or null;
+          homepage = p.meta.homepage or null;
         };
       in map info packages
     '';

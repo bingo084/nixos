@@ -39,8 +39,14 @@ packages() {
   nix eval --offline --no-update-lock-file --no-write-lock-file \
     --option allow-import-from-derivation false --reference-lock-file "$1" \
     --json ".#nixosConfigurations.$host" --apply "$inventory" |
-    jq -e 'map(select(.version != "")) | unique | group_by(.name) |
-      map({key: .[0].name, value: map(.version)}) | from_entries | select(length > 0)'
+    jq -e '
+      def url: first(flatten[] | strings | select(test("^https?://"))) // null;
+      map(select(.version != "")) | group_by(.name) |
+      map({key: .[0].name, value: {
+        versions: (map(.version) | unique),
+        changelog: (map(.changelog) | url),
+        homepage: (map(.homepage) | url)
+      }}) | from_entries | select(length > 0)'
 }
 
 if [[ ! -f $cache ]] || ! read_cache "$key" > "$tmp/result"; then
@@ -52,8 +58,10 @@ if [[ ! -f $cache ]] || ! read_cache "$key" > "$tmp/result"; then
     .[0] as $old | .[1] as $new | {
       current: ($current[0] | revisions),
       candidate: ($candidate[0] | revisions),
-      changes: (($old + $new) | keys | map(select($old[.] != $new[.]) |
-        {name: ., old: ($old[.] // []), new: ($new[.] // [])}))
+      changes: (($old + $new) | to_entries | map(.key as $name |
+        select($old[$name].versions != $new[$name].versions) |
+        {name: $name, old: ($old[$name].versions // []), new: ($new[$name].versions // []),
+         changelog: .value.changelog, homepage: .value.homepage}))
     }' "$tmp/current.json" "$tmp/candidate.json" > "$tmp/result"
   if [[ $(nix flake metadata --offline --json . | jq -er .locked.narHash) != "$sourceHash" ]]; then
     echo 'Local configuration changed during the update check.' >&2
