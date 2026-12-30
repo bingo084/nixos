@@ -35,6 +35,7 @@
 
   programs.monique.enable = false;
   services.mihomo.enable = false;
+  services.xremap.enable = false;
 
   # VM clipboard. The packaged XDG entry skips systemd autostart.
   services.spice-vdagentd.enable = true;

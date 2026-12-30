@@ -5,7 +5,10 @@
   pkgs,
   ...
 }: {
-  imports = [ ./modules/nixos/monique.nix ];
+  imports = [
+    ./modules/nixos/monique.nix
+    ./modules/nixos/xremap
+  ];
 
   # Boot
   boot.loader.systemd-boot = {

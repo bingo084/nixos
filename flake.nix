@@ -13,6 +13,11 @@
       flake = false;
     };
 
+    xremap = {
+      url = "github:xremap/nix-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -21,6 +26,7 @@
   outputs = {
     nixpkgs,
     monique,
+    xremap,
     nix-packages,
     home-manager,
     ...
@@ -33,6 +39,7 @@
           host
           home-manager.nixosModules.home-manager
           monique.nixosModules.default
+          xremap.nixosModules.default
         ];
       };
   in {
