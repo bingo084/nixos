@@ -18,14 +18,17 @@
     nix-packages,
     home-manager,
     ...
-  }: {
-    nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit nix-packages; };
-      modules = [
-        ./configuration.nix
-        ./vm.nix
-        home-manager.nixosModules.home-manager
-      ];
-    };
+  }: let
+    mkHost = host:
+      nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit nix-packages; };
+        modules = [
+          ./configuration.nix
+          host
+          home-manager.nixosModules.home-manager
+        ];
+      };
+  in {
+    nixosConfigurations.nixos-vm = mkHost ./hosts/nixos-vm;
   };
 }

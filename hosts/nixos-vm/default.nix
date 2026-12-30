@@ -1,4 +1,21 @@
 { pkgs, ... }: {
+  imports = [ ./hardware-configuration.nix ];
+
+  networking.hostName = "nixos-vm";
+
+  users.users.bingo.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ4SDLnUG3kKQmIPzS7s2ufK0+m5w6t1pGftQljrOmvO"
+  ];
+
+  services.openssh = {
+    enable = true;
+    settings = {
+      PermitRootLogin = "no";
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
+  };
+
   # VM only. Activating a user-writable flake effectively grants root access.
   security.sudo.extraRules = [
     {

@@ -5,8 +5,6 @@
   pkgs,
   ...
 }: {
-  imports = [ ./hardware-configuration.nix ];
-
   # Boot
   boot.loader.systemd-boot = {
     enable = true;
@@ -28,7 +26,6 @@
   zramSwap.enable = true;
 
   # Networking
-  networking.hostName = "nixos-vm";
   networking.networkmanager.enable = true;
 
   services.mihomo = {
@@ -64,20 +61,6 @@
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" ];
     shell = pkgs.fish;
-
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ4SDLnUG3kKQmIPzS7s2ufK0+m5w6t1pGftQljrOmvO"
-    ];
-  };
-
-  # SSH
-  services.openssh = {
-    enable = true;
-    settings = {
-      PermitRootLogin = "no";
-      PasswordAuthentication = false;
-      KbdInteractiveAuthentication = false;
-    };
   };
 
   # Desktop
