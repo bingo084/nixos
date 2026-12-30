@@ -1,15 +1,12 @@
 {
   config,
+  importModules,
   lib,
   nix-packages,
   pkgs,
   ...
 }: {
-  imports = [
-    ./modules/nixos/monique.nix
-    ./modules/nixos/nvidia.nix
-    ./modules/nixos/xremap
-  ];
+  imports = importModules ./modules/nixos;
 
   # Boot
   boot.loader.systemd-boot = {

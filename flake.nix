@@ -31,13 +31,15 @@
     home-manager,
     ...
   }: let
+    importModules = import ./lib/import-modules.nix nixpkgs.lib;
     mkHost = host:
       nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit nix-packages; };
+        specialArgs = { inherit importModules nix-packages; };
         modules = [
           ./configuration.nix
           host
           home-manager.nixosModules.home-manager
+          { home-manager.extraSpecialArgs = { inherit importModules; }; }
           monique.nixosModules.default
           xremap.nixosModules.default
         ];

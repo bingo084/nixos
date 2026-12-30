@@ -1,31 +1,10 @@
 {
   config,
+  importModules,
   pkgs,
   ...
 }: {
-  imports = [
-    ./modules/home/btop.nix
-    ./modules/home/codex.nix
-    ./modules/home/fcitx5.nix
-    ./modules/home/fish.nix
-    ./modules/home/git-clone.nix
-    ./modules/home/git.nix
-    ./modules/home/kitty
-    ./modules/home/matugen
-    ./modules/home/mihomo.nix
-    ./modules/home/neovim
-    ./modules/home/niri
-    ./modules/home/quickshell
-    ./modules/home/rbw.nix
-    ./modules/home/rime
-    ./modules/home/secrets
-    ./modules/home/ssh
-    ./modules/home/starship.nix
-    ./modules/home/update
-    ./modules/home/wallpaper
-    ./modules/home/writable-config-file.nix
-    ./modules/home/yazi.nix
-  ];
+  imports = importModules ./modules/home;
 
   home.stateVersion = "26.11";
 
