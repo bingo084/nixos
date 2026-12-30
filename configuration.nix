@@ -7,6 +7,7 @@
 }: {
   imports = [
     ./modules/nixos/monique.nix
+    ./modules/nixos/nvidia.nix
     ./modules/nixos/xremap
   ];
 
