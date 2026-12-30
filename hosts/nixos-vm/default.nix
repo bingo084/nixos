@@ -33,6 +33,7 @@
   # VirtIO GPU can stall on resume and leave Niri without an active output.
   systemd.sleep.settings.Sleep.AllowSuspend = false;
 
+  programs.monique.enable = false;
   services.mihomo.enable = false;
 
   # VM clipboard. The packaged XDG entry skips systemd autostart.

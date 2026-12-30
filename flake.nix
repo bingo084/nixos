@@ -3,6 +3,11 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    monique = {
+      url = "github:ToRvaLDz/monique";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-packages = {
       url = "github:bingo084/nix-packages";
       flake = false;
@@ -15,6 +20,7 @@
   };
   outputs = {
     nixpkgs,
+    monique,
     nix-packages,
     home-manager,
     ...
@@ -26,6 +32,7 @@
           ./configuration.nix
           host
           home-manager.nixosModules.home-manager
+          monique.nixosModules.default
         ];
       };
   in {

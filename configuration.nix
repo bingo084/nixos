@@ -5,6 +5,8 @@
   pkgs,
   ...
 }: {
+  imports = [ ./modules/nixos/monique.nix ];
+
   # Boot
   boot.loader.systemd-boot = {
     enable = true;

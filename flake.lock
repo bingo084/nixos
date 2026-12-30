@@ -20,6 +20,26 @@
         "type": "github"
       }
     },
+    "monique": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798455384,
+        "narHash": "sha256-VU8JVdneUEAKuKqrZPSSPfBlZpx1uyGmG9D/s8d6PIo=",
+        "owner": "ToRvaLDz",
+        "repo": "monique",
+        "rev": "3be40553f5d15cf2313936668c3aa1e4542cf8bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ToRvaLDz",
+        "repo": "monique",
+        "type": "github"
+      }
+    },
     "nix-packages": {
       "flake": false,
       "locked": {
@@ -55,6 +75,7 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "monique": "monique",
         "nix-packages": "nix-packages",
         "nixpkgs": "nixpkgs"
       }
