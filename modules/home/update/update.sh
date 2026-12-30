@@ -1,5 +1,5 @@
-if (( $# )); then
-  echo "Run update without arguments. After the build, nh will ask whether to switch." >&2
+if (( $# )) || [[ ! -t 0 || ! -t 1 ]]; then
+  echo "Run update without arguments in an interactive terminal to review changes before switching." >&2
   exit 2
 fi
 
@@ -42,12 +42,32 @@ if ! nh os build --no-update-lock-file --diff never --out-link "$tmp/result" "$t
   exit 1
 fi
 
+current=$(realpath /run/current-system)
+result=$(realpath -e "$tmp/result")
+if ! dix diff --output json "$current" "$result" > "$tmp/diff.json"; then
+  echo 'Failed to compare systems. Skipped switch, commit and push.' >&2
+  exit 1
+fi
+
 notify-send -a NixOS '系统构建完成' '请回到终端查看差异，确认是否切换。' ||
   echo 'Could not send a desktop notification. Review the changes here.' >&2
 
-# Use the exact build output. Only this step shows the diff and asks for approval.
-if ! nh os switch --ask "$tmp/result"; then
-  echo 'Switch canceled or failed. Kept the original flake.lock and skipped commit and push.' >&2
+python3 -I "$preview" "$tmp/diff.json" || {
+  status=$?
+  if (( status == 10 )); then
+    echo 'Canceled. Skipped switch, commit and push.'
+    exit 0
+  fi
+  echo 'Preview failed. Skipped switch, commit and push.' >&2
+  exit "$status"
+}
+
+if [[ $(realpath /run/current-system) != "$current" ]]; then
+  echo 'The active system changed during review. Skipped switch, commit and push.' >&2
+  exit 1
+fi
+if ! nh os switch --diff never "$result" || [[ $(realpath /run/current-system) != "$result" ]]; then
+  echo 'Could not verify the switch. Kept the original flake.lock and skipped commit and push.' >&2
   exit 1
 fi
 

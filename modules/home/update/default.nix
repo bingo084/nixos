@@ -7,10 +7,11 @@
   home.packages = [
     (pkgs.writeShellApplication {
       name = "update";
-      runtimeInputs = with pkgs; [ coreutils diffutils git libnotify nh osConfig.nix.package util-linux ];
+      runtimeInputs = with pkgs; [ coreutils diffutils dix git libnotify nh osConfig.nix.package python3 util-linux ];
       runtimeEnv = {
         flakeDir = "${config.home.homeDirectory}/Projects/nixos";
         NH_SUDO_ASKPASS = config.home.sessionVariables.SUDO_ASKPASS;
+        preview = "${./preview.py}";
       };
       text = builtins.readFile ./update.sh;
     })
