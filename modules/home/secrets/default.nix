@@ -10,6 +10,17 @@
     name = "sync-secrets";
     runtimeInputs = [ pkgs.rbw ];
     text = ''
+      if [[ ''${1:-} == --first-login ]]; then
+        for target in ${lib.escapeShellArgs (builtins.attrNames config.home.secretFiles)}; do
+          if [[ ! -f "$HOME/$target" ]]; then
+            exec kitty --title "初始化密钥" ${pkgs.runtimeShell} -c '
+              sync-secrets || read -r -p "初始化未完成，可运行 sync-secrets 重试。按回车关闭。"
+            '
+          fi
+        done
+        exit 0
+      fi
+
       ${python}/bin/python3 ${./render.py} ${manifest} "$@"
       ${config.home.afterSyncSecrets}
     '';
