@@ -95,14 +95,19 @@
     atuin = {
       enable = true;
       settings = {
-        inline_height = 25;
-        show_help = false;
-        show_tabs = false;
+        daemon = {
+          autostart = true;
+          enabled = true;
+        };
         enter_accept = true;
+        inline_height = 25;
         keymap.emacs = {
           "alt-u" = "scroll-half-page-up";
           "alt-d" = "scroll-half-page-down";
         };
+        show_help = false;
+        show_tabs = false;
+        threads.enabled = true;
       };
     };
 
