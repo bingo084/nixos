@@ -20,6 +20,11 @@ in {
 
   home.packages = [ pkgs.apple-cursor ];
 
+  systemd.user.targets.session-unlocked.Unit = {
+    Description = "Desktop session unlocked for the first time";
+    PartOf = [ "graphical-session.target" ];
+  };
+
   wayland.windowManager.niri = {
     enable = true;
     # NixOS already provides the session units and desktop portal.
@@ -31,7 +36,7 @@ in {
         (optionalInclude "generated/monitors.kdl")
         (optionalInclude "generated/colors.kdl")
 
-        { spawn-sh-at-startup = "qs --no-duplicate --path ~/.config/quickshell/lock/shell.qml && sync-secrets --first-login"; }
+        { spawn-sh-at-startup = "qs --no-duplicate --path ~/.config/quickshell/lock/shell.qml && systemctl --user start session-unlocked.target"; }
         { spawn-sh-at-startup = "${lib.getExe' pkgs.gtk3 "gtk-launch"} \"$(xdg-settings get default-web-browser)\""; }
         { spawn-at-startup = [ "Telegram" ]; }
 

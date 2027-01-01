@@ -48,13 +48,16 @@
   systemd.user.services.codex-daemon = let
     codex = lib.getExe config.programs.codex.package;
   in {
-    Unit.Description = "Start the Codex app-server daemon at login";
+    Unit = {
+      Description = "Start the Codex app-server daemon after session unlock";
+      PartOf = [ "session-unlocked.target" ];
+    };
     Service = {
       ExecStart = "${codex} app-server daemon start";
       ExecStop = "${codex} app-server daemon stop";
       RemainAfterExit = true;
       Type = "oneshot";
     };
-    Install.WantedBy = [ "default.target" ];
+    Install.WantedBy = [ "session-unlocked.target" ];
   };
 }

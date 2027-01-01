@@ -41,6 +41,20 @@ in {
   config = lib.mkIf (config.home.secretFiles != {}) {
     home.packages = [ syncSecrets ];
 
+    systemd.user.services.sync-secrets = {
+      Unit = {
+        Description = "Initialize missing secrets after session unlock";
+        PartOf = [ "session-unlocked.target" ];
+      };
+      Service = {
+        # An interactive Kitty window may stay open during setup.
+        Type = "exec";
+        ExecStart = "${lib.getExe syncSecrets} --first-login";
+        RemainAfterExit = true;
+      };
+      Install.WantedBy = [ "session-unlocked.target" ];
+    };
+
     # Activation can run before the first login. Never prompt there.
     home.activation.syncSecrets = lib.hm.dag.entryAfter [ "reloadSystemd" "writeBoundary" ] ''
       run ${lib.getExe syncSecrets} --activation || echo "Secrets not fully updated. Run sync-secrets to retry." >&2
