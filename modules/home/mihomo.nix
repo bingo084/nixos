@@ -20,7 +20,7 @@
 
       umask 077
       url=$(rbw get --field MihomoConfig Subscribe)
-      id=''${url##*/}
+      IFS=/ read -r _ _ _ _ id _ <<< "$url"
       [[ $id =~ ^[[:xdigit:]]{32}$ ]] || { echo "Invalid MihomoConfig Gist URL" >&2; exit 1; }
 
       # Activation cannot prompt to confirm an unknown SSH host.
