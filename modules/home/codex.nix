@@ -36,6 +36,11 @@
     };
   };
 
+  home.activation.atuinCodexHooks = lib.hm.dag.entryAfter [ "codexMutableSettings" ] ''
+    # Atuin resolves the hook command from PATH. Keep it valid across upgrades.
+    run env PATH="${config.home.profileDirectory}/bin:$PATH" atuin setup --only --agent-history --agents codex
+  '';
+
   systemd.user.services.codex-daemon = let
     codex = lib.getExe config.programs.codex.package;
   in {
