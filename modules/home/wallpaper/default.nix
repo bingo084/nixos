@@ -37,6 +37,10 @@ in {
       Service = {
         Type = "oneshot";
         ExecStart = "${lib.getExe wallpaper} refill";
+        Restart = "on-failure";
+        RestartSec = "15s";
+        RestartSteps = 4;
+        RestartMaxDelaySec = "4min";
         TimeoutStartSec = "6min";
       };
     };

@@ -58,6 +58,10 @@ refill() (
     deadline=$((SECONDS + 300))
     if ! first_page=$(fetch "$api_url") ||
         ! last_page=$(jq -er '.meta.last_page | numbers | select(. > 0 and . == floor)' <<< "$first_page"); then
+        if [[ ! -s current.jpg ]]; then
+            echo "Wallhaven unavailable; retrying initial wallpaper download later" >&2
+            exit 1
+        fi
         echo "Wallhaven unavailable; keeping current wallpaper and queue" >&2
         exit 0
     fi
@@ -100,6 +104,10 @@ refill() (
             if queue_full; then exit 0; fi
         done < <(jq -r '.data[].path' <<< "$response" | shuf)
     done
+    if [[ ! -s current.jpg ]]; then
+        echo "No usable wallpaper downloaded; retrying later" >&2
+        exit 1
+    fi
 )
 
 case ${1-} in
