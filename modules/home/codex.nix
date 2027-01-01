@@ -18,6 +18,10 @@
         prevent_idle_sleep = true;
       };
 
+      mcp_servers.atuin = {
+        command = "atuin";
+        args = [ "mcp" ];
+      };
       memories.dedicated_tools = true;
       notice.hide_rate_limit_model_nudge = true;
 
