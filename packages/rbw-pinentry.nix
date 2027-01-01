@@ -1,4 +1,5 @@
 {
+  coreutils,
   libsecret,
   pinentry-qt,
   writeShellApplication,
@@ -6,6 +7,7 @@
 writeShellApplication {
   name = "rbw-pinentry";
   runtimeInputs = [
+    coreutils
     libsecret
     pinentry-qt
   ];
@@ -32,8 +34,13 @@ writeShellApplication {
       exit
     fi
 
+    # rbw waits for pinentry to exit even after receiving the password.
+    keyring() {
+      timeout --kill-after=1s 5s secret-tool "$@"
+    }
+
     if [[ ''${#request[@]} == 4 && ''${request[3]} == GETPIN ]]; then
-      if value=$(secret-tool lookup "''${attributes[@]}") && [[ -n $value ]]; then
+      if value=$(keyring lookup "''${attributes[@]}") && [[ -n $value ]]; then
         # Greeting, three setup replies, then the Assuan-escaped password.
         printf 'OK\nOK\nOK\nOK\nD %s\nOK\n' "$value"
         exit 0
@@ -54,7 +61,9 @@ writeShellApplication {
         fi
       done <<< "$response"
       if [[ -n $value ]]; then
-        printf '%s' "$value" | secret-tool store --label="$profile master password" "''${attributes[@]}"
+        if ! printf '%s' "$value" | keyring store --label="$profile master password" "''${attributes[@]}"; then
+          echo "Could not cache the rbw password in the keyring." >&2
+        fi
       fi
     fi
   '';
