@@ -129,7 +129,17 @@
   ];
   nixpkgs.overlays = [
     (final: _prev: import nix-packages { pkgs = final; })
-    (final: _prev: {
+    (final: prev: {
+      # Expose new login keyrings on D-Bus after autologin.
+      gnome-keyring = prev.gnome-keyring.overrideAttrs (old: {
+        patches =
+          (old.patches or [])
+          ++ lib.optional (old.version == "50.0") (final.fetchurl {
+            url = "https://github.com/GNOME/gnome-keyring/commit/8fb9c2a6325af1908facefbb03178194157ac2da.patch";
+            hash = "sha256-St9mXnKkVa1KBMzBLtFRI86OxoHLSCs65csHycN0z1s=";
+          });
+      });
+
       hitahoe-icon-theme = final.callPackage ./packages/hitahoe-icon-theme.nix {};
       rbw-pinentry = final.callPackage ./packages/rbw-pinentry.nix {};
     })
