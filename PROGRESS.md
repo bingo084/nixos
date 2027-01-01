@@ -1,12 +1,12 @@
 # NixOS 迁移进度
 
-更新于 2026-12-31。阶段 20 备份盘点中，VM 第 129 代已激活。目标是在 Arch 旁用虚拟机逐项迁移和精简日常环境，优先使用 NixOS 和 Home Manager（HM）原生方案，成熟后用于真机。
+更新于 2027-01-01。阶段 20 备份恢复中，VM 第 139 代已激活，保留 Arch，计划双系统。未分区、未安装到真机。
 
 ## 下次从这里开始
 
-1. **阶段 20 · 备份恢复**。继续筛选个人文档、照片和录音，单独处理 Codex。两个加密归档已在本机验证，仍需把密码独立保存、将密文异地备份并从副本恢复验证。未改移动硬盘，未分区或安装。保留 Arch，计划双系统并行。
-2. 文档入库前 Arch、VM、GitHub main 均为 `75337b6`，VM 第 129 代 `dfqwsavz…` 已激活，含锁文件更新和 Rime 导航改动。再同步前重新核实三端，推送另行确认。QS 本地 Arch 在 `735cee5`，VM 在 `1d20e87`。
-3. SPICE 双向剪贴板继续暂缓，保留宿主机 xremap 对 virt-manager 的排除规则。MacTahoe 和芝士虎的安装、检查方式已定，不重做。
+1. **阶段 20 · 核查 Git 项目**。从 Arch 的 `~/Projects` 开始只读盘点，一次处理一个仓库。核对远端、未推送提交、工作区、未跟踪和被忽略的必要文件。区分可重新克隆的内容和需要离线保留的内容，用户手动推送。
+2. 随后在 VM 验证 Codex V2 记忆恢复，保护 VM 现有数据。安装前刷新离线备份，核对移动盘副本。备份验收前不分区。Atuin 会话同步和按需恢复已验证，无需重新导入。
+3. 本次文档提交前，Arch 和 VM 的 NixOS 仓库均为 `bff706d`，Arch 比本地 origin/main 多 7 个提交。chezmoi 为 `b2ff323`，比 origin/master 多 3 个提交。未推送，接续时重查。先读本节、工作方式和阶段 20，其余按需查阅。SPICE 剪贴板暂缓。
 
 ## 工作方式
 
@@ -75,7 +75,7 @@ PipeWire、WirePlumber、RTKit、PulseAudio 兼容、pavucontrol 已配置。播
 
 ### 12 · 初始化、天气和 Android 工具
 
-新机首次登录或字段更新后手动运行 [sync-secrets](modules/home/secrets/render.py)。缺配置时交互设置 Vaultwarden 域名、邮箱和 pinentry，读取异常可能覆盖旧配置。HM 激活时密码库锁定则跳过，不交互。已验证 SSH、天气、WakaTime、Nix 配置权限和 QS 温度，WakaTime 收数未验。android-tools 的 ADB、fastboot 命令正常，USB uaccess 由 systemd 提供。壁纸与配色见阶段 17。
+Niri 启动锁屏成功退出后运行 [sync-secrets --first-login](modules/home/secrets/default.nix)。缺少任一密钥配置文件时自动打开 Kitty 执行 `sync-secrets`，文件齐全则跳过。已模拟取消、重试和跳过，真实新机弹窗待验。字段更新或初始化失败可手动运行 `sync-secrets`。缺配置时交互设置 Vaultwarden 域名、邮箱和 pinentry，读取异常可能覆盖旧配置。HM 激活时密码库锁定则跳过，不交互。已验证 SSH、天气、WakaTime、Nix 配置权限和 QS 温度，WakaTime 收数未验。android-tools 的 ADB、fastboot 命令正常，USB uaccess 由 systemd 提供。壁纸与配色见阶段 17。
 
 ### 13 · Codex
 
@@ -147,7 +147,13 @@ PipeWire、WirePlumber、RTKit、PulseAudio 兼容、pavucontrol 已配置。播
 
 - USB 盘约 465.8 GiB，三个 NTFS 分区未挂载，Storage 为 exFAT，盘点时可用 161.8 GiB，保留盘内已有资料。写入前重新确认设备和挂载点。仅保留需要的数据，不做完整家目录镜像。
 - GitHub 可恢复的项目以远端为准。保留未推送提交、私有签名材料和必要的本地文件。项目说明和进度文档纳入各自仓库，敏感数据不入库。浏览器由用户同步，SSH 走 rbw，已有其他副本的手机备份和微信数据跳过。Neovim 的 lazy-lock.json 不迁移。
-- chezmoi 中五个 Rime 文件与 Arch 一致，自学习数据、选项等另行筛选。Codex 单独处理会话、两代记忆和数据库。加密项目归档已核对解压后的 tar 和源目录，私人归档已试恢复并逐文件校验。未上传，未删除原件。备份验收后再进入阶段 21。
+- **Atuin Shell 历史已验收**。Bitwarden 的 Atuin 恢复词与本机一致。已清理 7,855 条旧密钥记录、补入 870 条可读历史并重传。空目录下载、解密和重建得到 65,274 条命令，逐条比对无遗漏。不要重复强推。临时副本 `~/Backups/atuin-before-purge.tar.zst`（含明文命令）和 `atuin-cloud-check.db` 待确认清理，不作为长期备份。
+- **[Atuin](modules/home/atuin.nix)**。Arch 18.30.0、VM 18.29.0 均启用 Threads 和 daemon 自动启动，默认保留工具参数和输出。交互运行 `sync-secrets` 时通过 `atuin doctor` 判断未登录，再从 rbw 读取凭据登录。Hub 登录后可能没有 session 文件。VM 登录及每 5 分钟后台同步已验证，首次索引需等待。登录前 VM 的 344 条命令中 336 条在 Arch 匹配，7 条无结束状态，另 1 条原因未明，未强制重传。
+- **Codex 会话**。Arch 导入 1,202 个文件，306 个会话 ID 两端全部匹配，另有 893 个 guardian 文件和 3 个空文件。验证 VM 全文搜索和 `atuin resume` 按需恢复，Codex 用临时副本恢复一轮问答，未发送新消息。图片省略、输出可能截断，工具记录未在对话接口中完整显示。保留 Arch 原件，不另做会话归档。VM 的 Ctrl+T 等 Home Manager 修复 Fish 初始化遗漏 `threads.enabled`，不加临时绑定。
+- **[Agent History 与 MCP](modules/home/codex.nix)**。HM 合并 Codex 设置后运行 `atuin setup --only --agent-history --agents codex`，Arch 用 chezmoi 的 run_onchange 脚本。不检查 hooks.json 是否已存在，实测安装器会合并其他 Hooks，重复执行不改文件。两端已验证信任状态和模拟命令记录，Ctrl+R 和上方向键默认只显示人工命令。Codex 启动 `atuin mcp`，默认七个工具均已加载，含反馈，沿用全局审批。未开启终端输出采集。
+- **Codex**。V1 和全局 AGENTS.md 已移入回收站。V2 目录与 SQLite 快照已打包并验证，安装前刷新 `~/Backups/codex-memories-v2.tar.zst`，不加密、不上云，待 VM 恢复验证。配置交给 HM，重新登录，不迁移独立图片、缓存和会话数据库。
+- **归档**。Qin Chat 私有 GitHub 仓库已从克隆验证，密码在 Bitwarden，明文及冗余副本已清理。Pixel 签名材料在 Bitwarden，代码仅本地提交。psygo、shannong 已由用户分开上传 Telegram。课堂笔记已存移动盘。Arch 芝士虎已更新到 0.3.32，旧词库不迁移。
+- **收尾**。截图、录屏和历史残留已移入回收站，约 50 GiB，未清空。移动盘暂不接，离线备份先放 `~/Backups`，最终只需 V2 和 `gnome-keyring.tar`（移动盘已有一份，默认不恢复）。项目手动推送，逐个核查，验收后再进入阶段 21。
 
 ### 后续阶段
 
