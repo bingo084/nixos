@@ -45,6 +45,9 @@
         ];
       };
   in {
-    nixosConfigurations.nixos-vm = mkHost ./hosts/nixos-vm;
+    nixosConfigurations = {
+      hasee = mkHost ./hosts/hasee;
+      nixos-vm = mkHost ./hosts/nixos-vm;
+    };
   };
 }
