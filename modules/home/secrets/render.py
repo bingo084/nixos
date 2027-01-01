@@ -44,11 +44,12 @@ def setup_rbw():
     if not domain or "/" in domain or not email:
         sys.exit("Enter a Vaultwarden domain and email.")
 
-    # Set email last so interrupted setup can be retried.
+    # Set pinentry first to avoid the agent pidfile race.
+    # Keep email last for retries.
     os.umask(0o077)
     for key, value in [
-        ("base_url", f"https://{domain}"),
         ("pinentry", "rbw-pinentry"),
+        ("base_url", f"https://{domain}"),
         ("email", email),
     ]:
         if subprocess.run(["rbw", "config", "set", key, value]).returncode:
