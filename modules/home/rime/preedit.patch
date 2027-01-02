@@ -1,0 +1,102 @@
+--- a/lua/tiger_sentence.lua
++++ b/lua/tiger_sentence.lua
+@@ -4487,4 +4487,7 @@
+                     candidate.text = prefix .. candidate.text
+                     candidate.type = "sentence_buffered_commit"
++                elseif candidate and candidate:get_genuine().type == "sentence_buffered" then
++                    -- Emoji 等转换候选不能直接修改 text，先提交预编辑前缀。
++                    env.engine:commit_text(prefix)
+                 end
+             end, -100)
+@@ -4790,5 +4793,6 @@
+     if repr == "Return" or repr == "KP_Enter" then
+         learned.pending, learned.baseline = {}, nil
+-        env.engine:commit_text(early_opencc_state.convert(context, state.buffered_text) .. live_input(context))
++        local prefix = state.buffered_text ~= "" and state.committed_raw or ""
++        env.engine:commit_text(prefix .. live_input(context))
+         context:clear()
+         reset_sentence_state(context, env)
+@@ -4826,4 +4830,11 @@
+             local caret = input_caret(context)
+             if repr == "BackSpace" and raw == "" then
++                -- 逐码退格进入预编辑前缀时，恢复剩余原码，避免之后提交已删除的编码。
++                if backspace.unit(context) == "code" then
++                    local remaining = state.committed_raw:sub(1, -2)
++                    reset_sentence_state(context, env)
++                    restore_composition_input(context, remaining)
++                    return 1
++                end
+                 local letters = utf_chars(state.buffered_text)
+                 local removed = table.remove(letters)
+@@ -5720,36 +5731,49 @@
+     end
+ end)()
+--- Retain Rime's native modifier timing and bindings. Only while a buffered
+--- composition exists, raw-code/inline-ASCII exits must submit its displayed
+--- candidate instead of the private transport marker. The schema is private;
+--- neither the user's configuration nor ordinary-mode bindings are changed.
++-- 预编辑区的输入是 "~" 加尾码，英文上屏需要补回已确定的前缀。
+ M.ascii_component = {
+     func = function(key, env)
+-        backspace.observe(key, env.engine.context)
+-        local buffered = buffered_text(env.engine.context) ~= ""
++        local ctx = env.engine.context
++        backspace.observe(key, ctx)
++        local buffered = buffered_text(ctx) ~= ""
+         if not env.native or env.buffered ~= buffered then
+             env.buffered = buffered
+             local schema = env.engine.schema
+-            if buffered then
+-                local default_schema = Schema(".default")
+-                local defaults = default_schema.config
+-                local source = schema.config:get_map("ascii_composer/switch_key") and schema.config or defaults
+-                local private = Schema("tiger_sentence_ascii")
+-                local caps = schema.config:get_bool("ascii_composer/good_old_caps_lock")
+-                if caps == nil then caps = defaults:get_bool("ascii_composer/good_old_caps_lock") end
+-                private.config:set_bool("ascii_composer/good_old_caps_lock", caps or false)
+-                for _, name in ipairs({"Shift_L", "Shift_R", "Control_L", "Control_R",
+-                    "Alt_L", "Alt_R", "Super_L", "Super_R", "Caps_Lock", "Eisu_toggle"}) do
+-                    local path = "ascii_composer/switch_key/" .. name
+-                    local style = source:get_string(path) or "noop"
+-                    if style == "commit_code" or style == "inline_ascii" then style = "commit_text" end
+-                    private.config:set_string(path, style)
++            local default_schema = Schema(".default")
++            local defaults = default_schema.config
++            local source = schema.config:get_map("ascii_composer/switch_key") and schema.config or defaults
++            env.raw_keys = {}
++            local private = Schema("tiger_sentence_ascii")
++            local caps = schema.config:get_bool("ascii_composer/good_old_caps_lock")
++            if caps == nil then caps = defaults:get_bool("ascii_composer/good_old_caps_lock") end
++            private.config:set_bool("ascii_composer/good_old_caps_lock", caps or false)
++            for _, name in ipairs({"Shift_L", "Shift_R", "Control_L", "Control_R",
++                "Alt_L", "Alt_R", "Super_L", "Super_R", "Caps_Lock", "Eisu_toggle"}) do
++                local path = "ascii_composer/switch_key/" .. name
++                local style = source:get_string(path) or "noop"
++                if style == "commit_code" then
++                    -- 让原生处理器判断单击，切换成功后再提交完整原码。
++                    env.raw_keys[KeyEvent(name).keycode] = true
++                    style = "clear"
++                elseif style == "inline_ascii" and buffered then
++                    style = "commit_text"
+                 end
+-                schema = private
++                private.config:set_string(path, style)
+             end
++            schema = private
+             env.native_schema = schema
+             env.native = Component.Processor(env.engine, schema, "", "ascii_composer")
+         end
+-        return env.native:process_key_event(key)
++        local raw
++        if key:release() and env.raw_keys[key.keycode] and ctx:is_composing() and not ctx:get_option("ascii_mode") then
++            local prefix = buffered and sentence_state(ctx, env).committed_raw or ""
++            raw = prefix .. live_input(ctx)
++        end
++        local result = env.native:process_key_event(key)
++        if raw and ctx:get_option("ascii_mode") then
++            env.engine:commit_text(raw)
++            reset_sentence_state(ctx, env)
++        end
++        return result
+     end,
+     fini = function(env) env.native = nil; env.native_schema = nil end
