@@ -1,14 +1,14 @@
 # NixOS 迁移进度
 
-更新于 2027-01-02。阶段 22 已完成。神舟 hasee 从第 2 代启动，已切换至第 4 代。保留 Arch 双系统和原引导顺序。
+更新于 2027-01-02。阶段 22 已完成。神舟 hasee 从第 7 代启动，已切换至第 8 代。保留 Arch 双系统和原引导顺序。
 
 ## 下次从这里开始
 
-**下次核对 Polkit 激活状态，再查虎整自定义词。** 见阶段 23。无需为验证专门重启，之后回到安装联网。
+**下次回到安装联网。** 见阶段 23 P1。虎整候选可在日常输入时确认。
 
-- 下次自然重启后验证 QS 首次解锁、`session-unlocked.target` 和 Codex 免登录。无需为此专门重启。
+- 第 7 代重启验收通过。QS 首次解锁打开登录钥匙环，随后 Codex 服务启动成功，`session-unlocked.target` 达成。用户确认一次解锁，Codex 无需重新登录。
 - 神舟 NixOS 是日常主力，`~/Projects/nixos` 是主仓库。Arch 留作后备，停止日常维护。学习 VM 保留，停止主动同步。HomeMaid Remote 暂留，神舟稳定后再核对临时副本并清理。
-- 本地核对时 NixOS main 为 `e2b9d39`，私有 Mihomo master 为 `1d03ad8`，均与本地远端跟踪分支一致。未重新查询远端或同步其他机器。
+- 本地核对时 NixOS main 为 `8931746`，上次核对私有 Mihomo master 为 `1d03ad8`，均与本地远端跟踪分支一致。未重新查询远端或同步其他机器。
 
 ## 工作方式
 
@@ -178,14 +178,14 @@ Niri 启动锁屏成功退出后运行 [sync-secrets --first-login](modules/home
 
 用户已在独立仓库处理完 Mihomo 问题。新机首次初始化和就绪检查留到阶段 23。
 
-### 23 · 新机初始化与联网（待开始）
+### 23 · 新机初始化与联网（进行中）
 
 
 #### P0 · 先核实可能丢失的线索
 
 - **启动提示（已查）**。2027-01-01 三次启动均有 ACPI SAC1 越界、NVIDIA 01:00.3 下的 ucsi_ccg 探测超时，可能是屏幕闪过的错误。尚未确认实际功能影响，暂不屏蔽。当前系统和用户失败单元均为 0。
-- **Polkit 启动顺序（已构建，未激活）**。三次启动 KDE 认证代理均因连不上显示服务失败 3～4 次后恢复。[home.nix](home.nix) 用 graphical-session.target.d/polkit.conf 的 Wants 和 Before 替代手写 .wants 链接，图形会话就绪后启动上游代理。hasee 构建、Alejandra 和 systemd-analyze --user verify 通过。真机 sudo 需密码，切换后用 systemctl --user show plasma-polkit-agent.service -p After 确认包含 graphical-session.target。下次自然重启查看 journalctl --user -b -u plasma-polkit-agent.service，确认首次启动成功并验证授权弹窗。
-- **虎整自定义词**。用户发现自定义词未恢复。阶段 20 记录“旧词库不迁移”，需区分手工造词、自定义短语与自学习数据。[Rime 模块](modules/home/rime/default.nix) 只显式部署方案和两个补丁。先查原 Arch 数据、chezmoi 管理范围、备份和当前写入位置，找到后先保留副本，再决定如何合并和长期管理。
+- **Polkit 启动顺序（已验收）**。`b61d8f0` 已生效，KDE 认证代理在 graphical-session.target 后一次启动成功，重启次数为 0。只读挂载 Arch 时 KDE 授权成功。仍有两条 host portal 注册警告，未影响本次授权。系统和用户失败单元均为 0。
+- **虎整自定义词（已恢复）**。从 Arch 恢复 5 条手工造词，与 chezmoi 已提交副本一致，未迁移自学习库。第 8 代由 [Rime 模块](modules/home/rime/default.nix) 只读部署 [custom_phrase.txt](modules/home/rime/custom_phrase.txt)。已验证文件一致、不可写，重载后虎整已读取。以后在仓库编辑，switch 后重载 Rime。实际候选待日常确认。
 
 #### P1 · 安装到首次登录的联网与恢复
 
