@@ -124,6 +124,7 @@
   # Nix
   nixpkgs.config.allowUnfreePackages = [
     "apple_cursor"
+    "copilot-language-server"
     "google-chrome"
     "qq"
   ];
