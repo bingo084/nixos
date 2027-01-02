@@ -1,6 +1,8 @@
 { pkgs, ... }: let
   catppuccin = pkgs.catppuccin.override { themeList = [ "delta" ]; };
 in {
+  home.secretFiles.".config/gh/hosts.yml" = ./gh-hosts.yml.tmpl;
+
   programs.git = {
     enable = true;
     ignores = [ "nvim.log" ];

@@ -34,6 +34,7 @@
     pkgs.brightnessctl
     pkgs.clapper
     pkgs.dust
+    pkgs.gh
     pkgs.google-chrome
     pkgs.gst-thumbnailers
     pkgs.jq
