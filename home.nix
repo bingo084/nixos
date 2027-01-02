@@ -51,11 +51,18 @@
     '';
   };
 
-  xdg.configFile."systemd/user/graphical-session.target.d/polkit.conf".text = /* ini */ ''
-    [Unit]
-    Wants=plasma-polkit-agent.service
-    Before=plasma-polkit-agent.service
-  '';
+  xdg.configFile = {
+    "systemd/user/graphical-session.target.d/polkit.conf".text = /* ini */ ''
+      [Unit]
+      Wants=plasma-polkit-agent.service
+      Before=plasma-polkit-agent.service
+    '';
+
+    "systemd/user/plasma-polkit-agent.service.d/input-method.conf".text = /* ini */ ''
+      [Service]
+      Environment=QT_IM_MODULE=compose
+    '';
+  };
 
   xdg.writableConfigFile = {
     "mark-shot/config.toml".settings = {
