@@ -53,6 +53,7 @@
       PartOf = [ "session-unlocked.target" ];
     };
     Service = {
+      ExecStartPre = "${codex} app-server daemon enable-remote-control";
       ExecStart = "${codex} app-server daemon start";
       ExecStop = "${codex} app-server daemon stop";
       RemainAfterExit = true;
