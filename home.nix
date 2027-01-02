@@ -8,6 +8,11 @@
 
   home.stateVersion = "26.11";
 
+  dconf.settings."org/blueman/general".plugin-list = [
+    "!StatusIcon"
+    "!ShowConnected"
+  ];
+
   gtk = {
     enable = true;
     iconTheme = {
