@@ -1,22 +1,20 @@
 # NixOS 迁移进度
 
-更新于 2027-01-01。阶段 21 神舟 hasee 基础验收完成，正在收尾。第 2 代启动，已 switch 到第 3 代。Arch GRUB 仍为内置盘默认，VM 上次为第 139 代。
+更新于 2027-01-02。阶段 21 已完成。神舟 hasee 从第 2 代启动，已切换至第 4 代。保留 Arch 双系统和原引导顺序。
 
 ## 下次从这里开始
 
-**在 hasee 本机核对部署状态，确认后激活新配置。** 先核实两仓库 HEAD、工作区和暂存区。第 1～5 项已提交。第 6 项为临时修复，留给 Mihomo 独立会话复查，不在本阶段提交。推送另行处理。
+**本仓库下次继续阶段 23，优化新机初始化。** 阶段 22 由用户在 `~/.config/mihomo` 独立开会话，自行描述问题，无需转交材料。回到这里先确认是否有影响初始化的结论，再读文末阶段 23 清单，核对 [首次登录逻辑](modules/home/secrets/default.nix) 和 [仓库克隆](modules/home/git-clone.nix)。先讨论改动范围。
 
-文档提交前 NixOS main `5d1e066`，比本地 origin/main `4036f79` 领先 8 个提交，未推送。`flake.lock` 未变，当时工作区仅 `PROGRESS.md` 有修改。私有 `~/.config/mihomo` master `986161a` 仅 `mihomo.yaml` 有修改。两仓库暂存区均为空。
-
-- 完整系统已构建，尚未切换。确认激活方式后核对系统代和用户服务。首次解锁流程及 Codex 免登录留到下次自然重启验证。
-- 恢复 Codex V2 记忆前核对备份校验值并保护本机新增数据。当前仅挂载 Ventoy，归档在移动盘 Storage 和 Arch 的 `~/Backups/`，见阶段 20。Arch p5 未挂载。
-- 核实后清理临时连接脚本。收尾时核对两仓库推送及 Arch、VM、HomeMaid 同步范围，排除 .codex-attachments。保留 Arch 双系统和 HomeMaid Remote 后备。优化项放在收尾后处理。
+- 下次自然重启后验证 QS 首次解锁、`session-unlocked.target` 和 Codex 免登录。无需为此专门重启。
+- 神舟 NixOS 是日常主力，`~/Projects/nixos` 是主仓库。Arch 留作后备，停止日常维护。学习 VM 保留，停止主动同步。HomeMaid Remote 暂留，神舟稳定后再核对临时副本并清理。
+- 本次核对远端时 NixOS main 为 `38a9f50`，私有 Mihomo master 为 `986161a`，均与当时本机 HEAD 一致。私有 `mihomo.yaml` 有未暂存改动。未核实或同步其他机器的工作区。
 
 ## 工作方式
 
 - 用户亲自执行 `update` 和 `nix flake update`，包括指定输入更新。先解释命令，等用户完成后再比对和同步锁文件。学习升级流程时也留给用户执行整套系统的预览、构建和回滚。
-- Arch 的 `~/Projects/nixos` 是 Git 主仓库。虚拟机的 `~/Projects/nixos` 也是 Git 仓库。同步前核对两端 HEAD 和工作区，已推送提交快进同步，未推送提交可用 Git bundle 快进同步。不要覆盖用户改动。配置改动、同步、构建、激活、提交分别记录。
-- 用户喜欢中文、简洁解释原理和取舍、并排比较写法。常规修改由助手直接检查、编辑、同步、构建、切换并验证系统代和运行效果，简述关键命令。重要改动先讨论，等用户确认后再切换。系统升级仍由用户亲自操作。
+- 仅按需跨机同步，排除 `.codex-attachments`。同步前核对两端 HEAD 和工作区，已推送提交快进同步，未推送提交可用 Git bundle 快进同步。不要覆盖用户改动。配置改动、同步、构建、激活、提交分别记录。
+- 用户喜欢中文、简洁解释原理和取舍、并排比较写法。常规修改由助手直接检查、编辑、构建、切换并验证系统代和运行效果，简述关键命令。重要改动先讨论，等用户确认后再切换。系统升级仍由用户亲自操作。
 - 仅在学习虚拟机上通过 SSH 执行 `sudo -n /run/current-system/sw/bin/nixos-rebuild switch --flake /home/bingo/Projects/nixos#nixos-vm`。切换前核对副本，避免激活无关改动。[VM 配置](hosts/nixos-vm/default.nix) 仅给 bingo 的这条命令免密。用户可写 flake，实际等同于授予虚拟机 root 权限，真机不沿用。
 - 登录和虚拟机 Neovim 的 Git 拉取也由用户操作。图形问题可直接查看虚拟机窗口截图。用户已授权需要时直接重启这台虚拟机，无需再次询问。优先正常重启，仍由用户登录。
 - 仅安装的包放 home.packages，按字母排序，不分组。简单配置留在 home.nix，涉及多处配置的同一功能拆成一个模块，带脚本、模板的用目录和 default.nix。快捷键里 PATH 已有的程序直接写命令名，仅作为依赖的工具用 lib.getExe 或 lib.getExe'。适度嵌套，单项用点号，组内按字母排序。Alejandra 格式化。按功能分开提交，使用 Conventional Commits。独立仓库各自处理，提交和推送分开。
@@ -145,7 +143,7 @@ Niri 启动锁屏成功退出后运行 [sync-secrets --first-login](modules/home
 - `e42aec7` [NVIDIA](modules/nixos/nvidia.nix) 按 hardware.nvidia.enabled 启用开放内核模块、/var/tmp 显存保存和非自由包放行。hasee 指定 NVIDIA 驱动、Niri PCI 路径、Intel 微码和媒体驱动。沿用公共亮度键、功耗档位、logind 默认合盖策略。临时占位磁盘求值通过，未构建或激活完整真机系统。
 - 整理时保留前四个提交，将 f5d829b 之后八个提交按功能归为上述三个。两端旧历史在 refs/backup/nixos-before-stage19-86d06d2，最终文件树一致。三个提交逐个通过 Alejandra 和 VM 离线构建，结果均为当前运行代，无需切换。暂不引入 profiles，主机仍显式接入。
 - `4d4b045` [自动导入](lib/import-modules.nix) 只扫描 modules/home 和 modules/nixos 第一层的 .nix 文件及含 default.nix 的目录。新文件需 git add。flake.nix 通过 specialArgs 和 home-manager.extraSpecialArgs 传入 importModules。21 个 HM 和 3 个系统模块及顺序不变。Alejandra 和 VM 离线构建通过，结果与第 126 代一致，未切换。两次提交合并后两端文件树不变，旧历史保存在 refs/backup/nixos-before-imports-bd9ef93。
-- 倾向先并行，保留 Arch GRUB，NixOS 独立 EFI 与 systemd-boot，通过固件选系统，家目录分开，按需只读访问 Arch。当前仅一块内置 SSD，1 GiB EFI、475.9 GiB ext4。缩容前须验证备份、核实 GRUB 启动项几何信息与现分区不符的原因及双 EFI 可用性。移动硬盘实测容量见阶段 20。稳定后可全盘重装验证恢复，届时考虑 Disko。均未实施。
+- 双系统实际布局与引导见阶段 21。
 
 ### 20 · 备份恢复
 
@@ -160,52 +158,24 @@ Niri 启动锁屏成功退出后运行 [sync-secrets --first-login](modules/home
 - **项目**。已盘点 `~/Projects` 全部 18 个目录。catcoil、nixos、pixel-perfect-icons 的 main 已推送，Pixel 旧备份分支及 v0.4.18 标签仅本地保留，对应代码在远端历史中。deepsmarter 已有 Telegram 备份，how-pi-agent-works 与 react-learn 练习按用户选择跳过。chezmoi、Quickshell、Neovim 的 HEAD 与 GitHub 一致。
 - **离线副本**。Storage 的 `Backups/` 与 Arch 的 `~/Backups/` 中两份归档逐一核对一致。`codex-memories-v2.tar.zst` SHA-256 为 `0aa79fcf4fa0905d2d313fb5997a5bf9b161a2c0b74453a8bd518d63d6f32f83`，`gnome-keyring.tar` 与现有密钥环文件一致，默认不恢复。截图、录屏和历史残留约 50 GiB 已移入回收站，未清空。
 
-### 21 · 真机安装
+### 21 · 神舟 hasee 真机迁移（完成）
 
-- Arch 的两份 Atuin 临时文件已按确认删除，保留回收站。移动盘 Storage 和 Ventoy 的 `Backups/arch-boot/` 均有 GPT、sfdisk 分区表、布局、UEFI 记录、完整 /boot 归档与 SHA256SUMS，双份已校验，GPT 在临时稀疏镜像恢复比对通过。仅用于故障处理，缩容后不可直接套用旧分区表。Ventoy 有 ArchISO 2026.09.01 和 NixOS Minimal 26.11.4395.32495c760d5d，后者下载与读回校验通过，实机启动待验。
-- 神舟 Samsung MZVLB512HAJQ-000L7，512110190592 字节，GPT ID `ea09f119-5acf-4afe-84d5-1bed04bf5ecc`。2027-01-01 用户确认后在 ArchISO 离线缩容。p5 从 475.94 GiB 缩至 275.94 GiB，512 字节扇区范围 `2099200–580784127`（含两端），长度 578684928 扇区，ext4 为 72335616 个 4096 字节块。p5 的 PARTUUID `100514c9-308a-4b57-8576-9725c55eb822` 和文件系统 UUID `407fe35d-b49c-48db-8fd3-1dbeab136c27` 均未变。连续空闲区从 `580784128` 到 `1000215182`，含本次腾出的 200 GiB 和原有尾部 655 扇区。
-- 缩容后首次只读复检发现 17 个未引用块仍标作占用，修改 GPT 前已暂停。在内存元数据镜像复现、演练后用 e2fsck -p 修正，核对 2208 个块组的有效位图和计数一致。随后仅缩短 p5，主备 GPT 与演练逐字节一致，最终 e2fsck -fn 通过。p1（1 GiB）整分区 SHA-256、UEFI 启动顺序与原引导项未变。历史移动分区解释了 GRUB 的旧几何信息。NVMe 介质错误 0，累计错误数 887004 未增加，读取到的两条为 Invalid Field in Command。实际修复的撤销记录仅在 ArchISO 内存中，重启即失效。
-- **缩容后 Arch 验收**。神舟重启回 Arch，用户确认桌面、浏览器、输入法、家目录和项目正常。截图核实 p5 ext4 挂载到 /，df 显示 272G、可用 77G，p1 vfat 挂载到 /boot，系统级失败单元为 0。Arch 的 wlp5s0 为 192.168.31.151，未单独查看本次 Arch 启动的内核日志。ArchISO 临时环境和修复撤销记录已随重启失效。
-- **Live 已验证**。神舟从 Ventoy 以 UEFI 启动 NixOS Minimal 26.11.4395.32495c760d5d，wlp5s0 为 192.168.31.151。HomeMaid 已对照屏幕核实主机指纹，临时公钥登录 nixos 和 sudo -n 通过。当前会话的 SSH 文件在 HomeMaid 的 `/tmp/gk5s-live.e5gnJIJy/`，使用独立 known_hosts 严格检查，重启 Live 后须重新核实和授权。一次性公钥服务已关闭。接通电源，时钟已同步。仅见 Ventoy 和目标内置盘，p1、p5 均未挂载，盘型号、GPT ID、分区与空闲区符合记录，sfdisk 和 sgdisk 校验均通过。BootOrder 为 0004（Ventoy）、0002（GRUB）、0003（UEFI OS）。未写入内置盘或修改引导项。
-- **联网**。Live 直连官方缓存、清华和上交镜像的 nix-cache-info 均成功。GitHub API 可达，nixpkgs 的 git ls-remote 直连 25 秒超时。SSH 加 `-R 127.0.0.1:17890:127.0.0.1:7890`，Live 仅该次 Git 命令用 `-c http.proxy=http://127.0.0.1:17890` 查询成功，分支与锁均为 0a961f2。转发已关闭，完整下载待验。
-- **分区已完成**。用户确认后仅在三星盘 p5 后新增 p6、p7。HomeMaid 的 `~/.local/share/codex-migration/backups/gk5s-20270101-post-shrink/` 下 before 和 after 分别为缩容后新增分区前、后的 GPT、布局、引导记录和校验文件，均已校验。before 的 GPT 在内存稀疏镜像恢复后逐字节一致，实盘新 GPT 与演练逐字节一致，sgdisk 和 sfdisk 校验通过。Arch p1 整分区 SHA-256、p1/p5 分区记录、UEFI 记录均未变，Arch 两个分区保持未挂载。**不要恢复 before 或缩容前的表**。
-- **实机挂载**。p6 独立 EFI 2 GiB（扇区 580784128–584978431，FAT32，UUID `F8B2-623B`）挂到 /mnt/boot。p7 Btrfs 198 GiB（584978432–1000214527，UUID `2792db8e-daba-4f1b-b65e-76f226f15d00`）的 @、@home、@nix 分别挂到 /mnt、/mnt/home、/mnt/nix，compress=zstd:3、noatime，尾部保留 655 扇区。fsck.fat -n 和 btrfs check --readonly 通过。创建时 umask 077 使子卷为 0700，已修为 0755 并实测普通用户可访问，EFI 保留 0700。
-- **真机接入**。HomeMaid 临时仓库已导入实机生成的 [硬件配置](hosts/hasee/hardware-configuration.nix)，启用 hasee 和原 nixos-vm。锁定的 Alejandra 6.1.0 检查通过，两个系统均求值成功。用户确认后在 Live 执行 `nixos-install --root /mnt --flake /run/gk5s-c866f592/repo#hasee --no-channel-copy --no-root-password --max-jobs 4 --cores 3`。第 1 代为 `/nix/store/pvypwdvkizazx62f9hx37jxq65rv3mql-nixos-system-hasee-27.05.20261229.0a961f2`，与求值结果一致，内核 6.18.71。锁未改，未提交或推送。
-- **安装统计**。北京时间 18:37:46–18:46:17，含校验与换源共约 8 分 31 秒。前两次受上交域名解析、官方缓存慢和中科大限流影响，中断下载后临时调整 NIX_CONFIG，复用目标 Store。第三轮清华优先、上交 ftp 直达备用，耗时 5 分 23 秒。远程缓存去重 1527 条，清华 1483、上交 43、官方 1，压缩文件合计 3.63 GiB。642 个本机任务含 8 个固定输出下载，明确编译原生代码的有 qml-niri 和 nvidia-settings。Linux 和 NVIDIA 开放内核模块命中缓存。系统闭包 13.81 GiB，按 NAR 大小 77.8% 直接来自远程缓存。HomeMaid 上述备份目录的 install/ 保存两个 CSV、计时和 EFI 记录。
-- **引导核验**。systemd-boot 已写 p6，安装器生成 0000 Linux Boot Manager 和 0001 Fallback Linux Boot Manager，已将 BootOrder 调回 0004,0002,0003,0000,0001。前者文件已与系统包核对，后者指向的 systemd-boot-fallbackx64.efi 当前不存在，首次选 0000。p6 的 EFI/BOOT/BOOTX64.EFI 副本与主加载器一致。内核、initrd 已对照第一代逐字节验证，fstab 与四个挂载一致，Arch p1 校验值、原有引导项和 GPT 均未变。
-- **首次登录**。Live 当前 Wi-Fi 配置已保存在新系统中，仅 root 可读。已预置并验证 bingo 的 Neovim（b8dd65f）、Quickshell（7006970）和 ~/Projects/nixos（4036f79 加未提交修改），未复制临时 SSH 授权。用户已在神舟本机设置密码并核实账号状态。重启后首次自动登录会锁屏，需实测解锁、联网、桌面与 Home Manager。
-- HomeMaid 的 `~/.local/share/codex-migration/` 下，`run` 启动独立 Codex 0.180.0，`state/` 存放登录和会话，`nixos/` 链接到 HomeMaid 的 `~/Projects/nixos`，这是 Arch main 的临时 Git 副本（无远端）。手机 Remote 独立操作已验收。HomeMaid 有线 192.168.31.22 到神舟 ArchISO 的 wlan0 192.168.31.152 临时 SSH 已验证，地址可能变化，重启后重新核实。按需在 HomeMaid 运行 `~/.local/share/codex-migration/run remote-control start`，未设开机自启。迁移结束再停用 Remote、退出临时账号并清理，先同步需要保留的改动。
-- HomeMaid 的 /etc/mihomo/config.yaml 已从 Arch 同步订阅和节点组，保留原 DNS、TUN、监听和分流规则。旧配置在同目录 config.yaml.before-codex-20270101-170908。服务重启、订阅刷新和登录网络验证通过，用户无需恢复原节点。未修改 HomeMaid 的 NixOS 配置。重构、是否纳入 HomeMaid 和用户数据快照留到真机稳定后讨论。
+**磁盘与后备**
 
-#### 21 · 首次登录排障与恢复（基础验收完成）
+- Samsung 512 GB，Arch p1 EFI 和 p5 ext4 保留，p5 已离线缩至 275.94 GiB，文件系统及 GPT 校验通过，Arch 重启验收通过。NixOS 独用 p6 EFI 2 GiB 和 p7 Btrfs 198 GiB（@、@home、@nix）。见[硬件配置](hosts/hasee/hardware-configuration.nix)。按需只读访问 Arch。
+- 内置盘默认仍为 Arch GRUB，NixOS 选 0000 Linux Boot Manager。安装时 0001 的 fallback 路径不存在，p6 的 EFI/BOOT/BOOTX64.EFI 副本已核对。未更改默认启动项。
+- Storage、Ventoy 的 `Backups/arch-boot/` 是缩容前备份。HomeMaid 的 `~/.local/share/codex-migration/backups/gk5s-20270101-post-shrink/` 存有新增分区前后记录。**不要直接恢复缩容前或新增分区前的分区表。** 详细安装、分区与校验记录可查 `git show 38a9f50:PROGRESS.md`。
+- HomeMaid 的 `~/.local/share/codex-migration/run remote-control start` 按需启动，未设自启。临时账号、状态和无远端仓库暂留。清理前核实需要保留的改动。神舟临时 SSH 已停，两个 connect.sh 和两个临时密钥目录已移入回收站，未清空。
 
-- **rbw 和密钥环**。首次设置 base_url 报 ENOENT，重试后 pinentry 又因密钥环读写卡住 120 秒。用户通过密码标准输入登录并解锁，4 把 SSH 密钥可用。两个独立原因和修复见下方提交记录。
-- **sync-secrets**。解锁后报 Invalid MihomoConfig Gist URL，旧脚本把 /raw/ 后的文件名当 ID。[mihomo.nix](modules/home/mihomo.nix) 已兼容 Raw 链接和尾斜杠。首次 ssh.github.com 解析不稳，核对官方公钥后仅本次指定 IP 严格验证 SSH 443，单独运行修正的克隆逻辑成功，配置 0600。联网恢复后用户重跑完整 sync-secrets 成功。已有仓库会跳过克隆。
-- **Mihomo 首启**。服务 active 时仍在下载 GeoSite.dat 和 GeoIP.dat。TUN 出现后四个订阅仍全部 DNS 失败，0 节点。订阅走 DIRECT，但默认 DNS 依赖代理。神舟私有 ~/.config/mihomo/mihomo.yaml 在 nameserver-policy 指定四个订阅域名使用已有国内 DoH，重启后得到 103 个节点。7890 代理正常，mixed TUN 访问百度、Google、Atuin 全超时。控制接口切 gVisor 后均通，已写回 stack: gvisor。未改防火墙，mixed 具体原因未定。私有备份 ~/.local/state/mihomo-backups/before-provider-dns.yaml。独立仓库未提交推送，开机自启验证见下方。
-- **Atuin**。用户执行 atuin sync 后 store 有 65,889 条 history 记录，本地仅 15,724 条。atuin store verify 解密通过，用户执行 `atuin store rebuild history` 后本地 65,884 条，store 65,890 条。记录与命令计数不同，未逐条比对。18.29.0 按本次下载 ID 增量导入，遗漏原因未证实。Threads 308 个会话。交接前 status 一次超时，复查正常，最近同步 20:14:30。
-- **壁纸**。首次 Wallhaven 超时或连接重置，旧脚本返回成功。联网后定时器已补齐 current.jpg、current.id 和 24 张候选图。[wallpaper](modules/home/wallpaper/) 的 default.nix、wallpaper.sh 改为无首图失败时 systemd 每 2 分钟重试。模拟断网、空结果、恢复首图、已有图断网通过。上述四个修复文件已在第 2 代激活。
-- **交接环境**。系统和用户失败单元均为 0。HomeMaid 脚本下载服务已关闭。临时 sshd 授权文件放 /tmp 被严格权限检查拒绝，改放家目录后成功。神舟 ~/connect.sh、/tmp/connect.sh 属临时脚本，收尾核实后清理。
+**部署与验收**
 
-- **第 2 代重启验收**。QS 密码解锁后 login 集合已解锁，SSH 首次请求触发 rbw 自动解锁，4 把密钥可用。Mihomo 开机自启，Meta 路由及国内外连接正常。Atuin 自动同步、壁纸显示和 24 张候选图通过。
-- **硬件**。Niri 和 QS 使用 GTX 1660 Ti，i915 和 iwlwifi 已加载。用户实测睡眠唤醒正常，日志确认 20:43:39 挂起、20:43:48 返回。Wi-Fi 已连接，蓝牙开启，电池可读，内置音频输入输出已识别。实测三档功耗切换，CPU EPP 随之变化，已恢复 balanced。
-- **第 3 代 Codex**。第 2 代开机后用户需重新登录。login 集合和 Codex 条目均创建于重启前，和首次创建集合的 D-Bus 问题不同，daemon 于 20:38:17 启动，QS 于 20:38:33 解锁密钥环，怀疑启动过早。已修改 [codex.nix](modules/home/codex.nix)，Type=exec 等待 login 解锁后启动 daemon。脚本构建、模拟及当前解锁状态测试通过。用户已 switch，服务 20:44:49 启动成功，当前 Codex 正常。重启后能否复用登录待验。
+- `8d2f4ac` 接入 hasee，`58e0535` 清理 VM 硬件配置。第 2 代重启验证 QS 解锁、密钥环、rbw、Mihomo、Atuin 和壁纸。睡眠唤醒、Wi-Fi、蓝牙扫描、功耗切换通过。首次 Atuin 下载曾漏导历史，用户执行 `atuin store rebuild history` 后恢复，原因未定。
+- `13411b9` 修复 rbw 首次初始化顺序，`7c5363c` 限制密钥环操作超时。`2288722` 为 GNOME Keyring 50.0 回移[上游修复](https://github.com/GNOME/gnome-keyring/commit/8fb9c2a6325af1908facefbb03178194157ac2da)，升级离开 50.0 后核对上游并清理覆盖。`c03d669` 修正 Gist Raw 链接解析，`6b8c5bd` 为壁纸首图下载增加退避重试。
+- 第 3 代轮询密钥环。第 4 代 `yx11hxpj…` 已激活，Home Manager 成功，系统和用户失败单元均为 0。`5d1e066` 在首次 QS 解锁后启动 Codex 和 sync-secrets。原 Niri 会话不会重跑启动命令，target 当时 inactive 符合预期。首次桌面解锁不保证密钥环已解锁。
+- 2027-01-02 恢复 Codex V2。仅恢复记忆库时，缺少对应会话索引的旧记录未入选。通过 Atuin 恢复 99 个原 ID 和更新时间，保留本机 13 条会话索引。自动整合已完成，Arch 99 条和本机 4 条全部入选，103 份摘要、3 条手动记忆，SQLite 与 Git 校验通过。Atuin 回放有部分字段缺失，不能替代 Arch 原件。保留 `~/.local/state/codex-v2-restore.h0XOjxXQ/` 归档及回滚副本，勿重复导入。
 
-- **外设和分流**。用户确认蓝牙可扫描，按意愿跳过音频和托盘细测。Ventoy exFAT 分区已挂载，GVfs 可见。用临时静音 MP3 和 FLAC 测试内嵌封面，gst-audio-thumbnailer 均输出 128×128 PNG。ADB 37.0.1 已安装，系统自带 Android uaccess 规则，GVfs MTP 监视器可激活，尚未接手机。Mihomo 控制接口实测百度 GeoSite 直连、Google GeoSite 走代理，均返回 200。
+### 23 · 新机初始化与联网（待开始）
 
-#### 21 · hasee 本地提交与首次初始化排障
-
-- **第 1 项**。`8d2f4ac` 接入 hasee，移除未用参数及重复的 Intel 微码设置。隔离求值确认微码开启，输出与第 1 代一致。`58e0535` 清理 VM 硬件模块未用参数，VM 输出路径不变。四个挂载点和格式已核对。
-- **第 2 项，rbw 初始化**。`13411b9` 修改 [render.py](modules/home/secrets/render.py)。rbw-ng 1.24.0 在写好 base_url 后连接 socket 并尝试关闭代理，strace 复现首次读取 pidfile 早于代理创建。先设置 pinentry 等待代理响应，再写 base_url，email 仍最后写以便中断重试。独立套接字和真实 rbw-agent 连续 30 次冷启动、配置权限与重复运行检查通过。
-- **密钥环**。`2288722` 在 [configuration.nix](configuration.nix) 为 GNOME Keyring 50.0 回移[上游修复 8fb9c2a](https://github.com/GNOME/gnome-keyring/commit/8fb9c2a6325af1908facefbb03178194157ac2da)。自动登录后 PAM 首次创建 login 集合，原版未向 D-Bus 注册对象，能列出却读不到 Locked。补丁版单包构建成功，空家目录、独立 D-Bus 模拟 PAM 向同一守护进程解锁，原版复现，补丁版立即可读写。升级离开 50.0 时补丁自动停用，需核对新版是否已合入并清理覆盖。未改登录流程，未动真实凭据。
-- **超时保护**。`7c5363c` [rbw-pinentry](packages/rbw-pinentry.nix) 对 lookup 和 store 分别限时 5 秒，再给 1 秒退出。读取失败回退 Qt，缓存失败告警后继续登录。命中、失败和阻塞模拟通过，第 2 代起已激活。
-- **第 3 项**。`c03d669` [Mihomo](modules/home/mihomo.nix) 沿用 chezmoi 按斜杠取第 5 段的写法，保留 ID 校验。8 个用例、ShellCheck 和 Nix 语法检查通过。
-- **第 4 项**。`6b8c5bd` [壁纸](modules/home/wallpaper/) 无首图时下载失败返回非零，由 systemd 以 15 秒、30 秒、1 分钟、2 分钟、4 分钟封顶重试。已有图时网络失败仍等正常轮换。hasee 服务求值、Alejandra 和临时 oneshot 缩时测试通过。
-- **第 5 项**。`5d1e066` [Niri](modules/home/niri/default.nix) 首次 QS 锁屏成功退出后启动 `session-unlocked.target`。[Codex](modules/home/codex.nix) 和 [sync-secrets](modules/home/secrets/default.nix) 分别通过 WantedBy、PartOf 接入，注销随图形会话停止。浏览器和 Telegram 保留提前启动。该 target 表示完成首次桌面解锁，PAM 密钥环模块可选，不保证密钥环一定解锁。hasee HM 构建、VM HM 求值、Niri 校验及临时单元模拟首次解锁、重复触发、注销通过。
-- **第 6 项，私有 Mihomo 临时修复**。尚未细审，保留未提交、未暂存，用户另开会话排查。解析 YAML 对比确认仅新增四个订阅域名的策略，复用已有国内 DoH，并将 TUN 从 mixed 改为 gVisor。权限 0600，服务 active，Meta 路由正常。新机克隆和其他副本不会自动获得这两处本地改动。
-- **部署边界**。hasee 完整系统已离线构建成功（`yx11hxpj…`），尚未激活。第 3 代仍用 Codex 轮询、旧版 Raw 链接修复和固定 2 分钟重试，尚无 rbw 初始化顺序修复和 GNOME Keyring 补丁。切换前确认，当前 Niri 会话不会重跑启动命令，切换后核对 target 和 Codex 状态。第 2 项精简前历史在 `refs/backup/nixos-before-shorten-e5b7af1`。
-- **Arch**。首次启动期间 Nautilus 曾读写挂载 p5，20:26 正常卸载，交接时 p1、p5 均未挂载。未核实具体文件有无改动。
-
-### 收尾后再优化
 
 - **新机联网**。解决代理尚未初始化时 QS 和 Neovim 首次克隆依赖直连 GitHub 的问题，减少人工预置。
 - **初始化与重试**。目前 `--first-login` 只检查四个模板文件。分别检查密钥配置、Mihomo 和 Atuin 完成状态，允许失败步骤单独重试，避免克隆失败跳过 Atuin 登录。保留激活时不交互的行为。
@@ -217,8 +187,4 @@ Niri 启动锁屏成功退出后运行 [sync-secrets --first-login](modules/home
 
 - 用户希望简单验收。蓝牙音频和托盘、ADB 和 MTP 实机连接、Fish 的 mrt 实际重启留到使用时再看，无需继续逐项测试。
 - 下次自然重启后，QS 密码解锁再打开 Codex。如仍要求登录，先核对 `codex login status`、后台服务启动与密钥环解锁时间，不删除密钥环、不复制凭据。
-- 提交整理后再处理 Codex V2 记忆恢复（见阶段 20）和临时文件清理。神舟 `~/connect.sh`、`/tmp/connect.sh` 仍在，未清理。sshd 服务未运行，22 端口无监听。
-
-## 换会话约定
-
-用户说“更新进度文档，准备换会话”时核实状态，原地更新本文件，压缩已完成阶段后停在交接点。用户执行 `/new`，在本仓库说“继续 NixOS 迁移”。专题排障也只用本文档，写明主线返回点。
+- 后续按需推进阶段 24 日常体验与硬件功耗、25 数据备份与快照、26 多主机配置及 HomeMaid 接入评估。Arch 退役和回收磁盘空间待定。
