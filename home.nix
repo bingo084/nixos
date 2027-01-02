@@ -51,8 +51,11 @@
     '';
   };
 
-  xdg.configFile."systemd/user/graphical-session.target.wants/plasma-polkit-agent.service".source =
-    "${pkgs.kdePackages.polkit-kde-agent-1}/share/systemd/user/plasma-polkit-agent.service";
+  xdg.configFile."systemd/user/graphical-session.target.d/polkit.conf".text = /* ini */ ''
+    [Unit]
+    Wants=plasma-polkit-agent.service
+    Before=plasma-polkit-agent.service
+  '';
 
   xdg.writableConfigFile = {
     "mark-shot/config.toml".settings = {
